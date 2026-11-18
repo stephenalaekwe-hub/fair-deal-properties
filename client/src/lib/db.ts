@@ -858,7 +858,16 @@ function mapListingRow(row: any): Listing {
       images = [trimmed];
     }
   }
-  const primaryImage = images[0] || '/assets/illustrations/i0.svg';
+  images = images.map((url) => {
+    if (url.startsWith('/images/')) {
+      const pType = String(row.propertyType || '').toLowerCase();
+      if (pType === 'commercial') return '/assets/illustrations/i3.svg';
+      if (pType === 'land') return '/assets/illustrations/i4.svg';
+      return '/assets/illustrations/i2.svg';
+    }
+    return url;
+  });
+  const primaryImage = images[0] || '/assets/illustrations/i2.svg';
 
   return {
     ...row,

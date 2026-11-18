@@ -158,6 +158,11 @@ export default function MarketplaceContent() {
         if (img && primaryPhoto) {
           img.src = primaryPhoto;
           img.alt = live.title || img.alt;
+          img.onerror = () => {
+            if (img.src && !img.src.endsWith('/assets/illustrations/i2.svg')) {
+              img.src = '/assets/illustrations/i2.svg';
+            }
+          };
           if (!primaryPhoto.startsWith('/assets/illustrations/')) {
             img.style.width = '100%';
             img.style.height = '100%';
@@ -238,7 +243,7 @@ export default function MarketplaceContent() {
             inspectBtn.textContent = 'Inspect';
             inspectBtn.title = 'Request an independent physical inspection on this property';
             inspectBtn.style.cssText =
-              'display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;border:1px solid var(--forest);border-radius:var(--radius-sm);font-size:11.5px;font-weight:600;color:var(--forest);background:transparent;text-decoration:none;white-space:nowrap;';
+              'display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid var(--forest);border-radius:var(--radius-sm);font-size:11px;font-weight:600;color:var(--forest);background:transparent;text-decoration:none;white-space:nowrap;flex-shrink:0;';
             btnParent.insertBefore(inspectBtn, enquireBtn);
           }
         }
@@ -588,6 +593,12 @@ export default function MarketplaceContent() {
                 src={primaryPhoto}
                 alt={item.title}
                 loading="lazy"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.src.endsWith('/assets/illustrations/i2.svg')) {
+                    target.src = '/assets/illustrations/i2.svg';
+                  }
+                }}
                 style={isRealPhoto ? { width: '100%', height: '100%', objectFit: 'cover' } : undefined}
               />
               <div className="opp-media-top">
@@ -639,7 +650,7 @@ export default function MarketplaceContent() {
                   {formatPrice(item.priceMillionsNGN, item.priceDisplay)}
                 </div>
               </div>
-              <div style={{display:'flex',gap:'.5rem',alignItems:'center'}}>
+              <div style={{display:'flex',gap:'.38rem',alignItems:'center',flexShrink:0,marginLeft:'auto'}}>
                 <button
                   className="opp-save-btn"
                   onClick={(event) => { window.saveProperty(event.currentTarget, item.title); }}
@@ -653,15 +664,16 @@ export default function MarketplaceContent() {
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    padding: '8px 11px',
+                    padding: '7px 10px',
                     border: '1px solid var(--forest)',
                     borderRadius: 'var(--radius-sm)',
-                    fontSize: '11.5px',
+                    fontSize: '11px',
                     fontWeight: 600,
                     color: 'var(--forest)',
                     background: 'transparent',
                     textDecoration: 'none',
                     whiteSpace: 'nowrap',
+                    flexShrink: 0,
                   }}
                 >
                   Inspect
