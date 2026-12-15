@@ -465,20 +465,20 @@ export default function MarketplaceContent() {
 
 
 {/* ── PAGE HERO ── */}
-<section style={{background:'var(--forest)',padding:'7rem 0 0',position:'relative',overflow:'hidden'}}>
+<section style={{background:'var(--forest)',padding:'clamp(3.5rem,6vw,5.75rem) 0 0',position:'relative',overflow:'hidden'}}>
   <div style={{position:'absolute',inset:'0',backgroundImage:'url(\'data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fillRule=\'evenodd\'%3E%3Cg fill=\'%23c9a84c\' fillOpacity=\'0.04\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\')',pointerEvents:'none'}}></div>
   <div className="container" style={{position:'relative',zIndex:'1'}}>
     <div className="eyebrow" style={{color:'rgba(201,168,76,.8)'}}>The FDP Marketplace</div>
-    <h1 style={{color:'var(--white)',fontSize:'clamp(2.8rem,6vw,5rem)',fontWeight:'300',maxWidth:'820px',marginBottom:'1.25rem',lineHeight:'1.08'}}>We list nothing we have<br/>not <em style={{color:'var(--gold-light)',fontStyle:'italic'}}>independently verified.</em></h1>
-    <p style={{color:'rgba(255,255,255,.6)',fontSize:'1.05rem',maxWidth:'620px',lineHeight:'1.75',marginBottom:'3rem',fontWeight:'300'}}>Opportunities from Fair Deal Properties and from vetted developers, alongside stock already enlisted by MREIF, Family Homes Funds, the Federal Housing Authority, FMBN and licensed PMIs. Each listing states what has been verified, by whom, and on what date. Where something has not been verified, we say so.</p>
+    <h1 style={{color:'var(--white)',fontSize:'clamp(2.1rem,4.6vw,4.35rem)',fontWeight:'300',maxWidth:'820px',marginBottom:'1.1rem',lineHeight:'1.08'}}>We list nothing we have<br/>not <em style={{color:'var(--gold-light)',fontStyle:'italic'}}>independently verified.</em></h1>
+    <p style={{color:'rgba(255,255,255,.65)',fontSize:'clamp(.95rem,1.15vw,1.05rem)',maxWidth:'620px',lineHeight:'1.72',marginBottom:'clamp(1.75rem,3vw,2.5rem)',fontWeight:'300'}}>Opportunities from Fair Deal Properties and from vetted developers, alongside stock already enlisted by MREIF, Family Homes Funds, the Federal Housing Authority, FMBN and licensed PMIs. Each listing states what has been verified, by whom, and on what date. Where something has not been verified, we say so.</p>
 
     {/* ── SMART SEARCH BAR ── */}
-    <div style={{background:'var(--white)',borderRadius:'var(--radius-md)',padding:'1rem',display:'flex',gap:'1rem',flexWrap:'wrap',alignItems:'center',maxWidth:'900px',boxShadow:'0 8px 48px rgba(0,0,0,.3)',marginBottom:'0'}}>
-      <div style={{flex:'2',minWidth:'200px',display:'flex',alignItems:'center',gap:'10px',padding:'0 .5rem',borderRight:'1px solid var(--border-light)'}}>
+    <div className="opp-search-bar">
+      <div className="opp-search-field">
         <svg style={{width:'16px',height:'16px',stroke:'var(--ink-muted)',fill:'none',strokeWidth:'2',flexShrink:'0'}} viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input type="text" id="opp-search" placeholder="Search by location, type, price…" onInput={(event)=>{window.oppFilter()}} style={{border:'none',outline:'none',fontFamily:'var(--font-body)',fontSize:'14px',color:'var(--ink)',width:'100%',background:'transparent'}}/>
       </div>
-      <select id="opp-city" onChange={(event)=>{window.oppFilter()}} style={{flex:'1',minWidth:'140px',border:'none',outline:'none',fontFamily:'var(--font-body)',fontSize:'13px',color:'var(--ink-soft)',background:'transparent',padding:'0 .5rem',borderRight:'1px solid var(--border-light)',appearance:'none',cursor:'pointer'}}>
+      <select id="opp-city" className="opp-search-select" onChange={(event)=>{window.oppFilter()}}>
         <option value="">All Cities</option>
         <option value="abuja">Abuja</option>
         <option value="lagos">Lagos</option>
@@ -486,7 +486,7 @@ export default function MarketplaceContent() {
         <option value="ogun">Ogun State</option>
         <option value="nationwide">Nationwide</option>
       </select>
-      <select id="opp-budget" onChange={(event)=>{window.oppFilter()}} style={{flex:'1',minWidth:'160px',border:'none',outline:'none',fontFamily:'var(--font-body)',fontSize:'13px',color:'var(--ink-soft)',background:'transparent',padding:'0 .5rem',borderRight:'1px solid var(--border-light)',appearance:'none',cursor:'pointer'}}>
+      <select id="opp-budget" className="opp-search-select" onChange={(event)=>{window.oppFilter()}}>
         <option value="">Any Budget</option>
         <option value="0-30">Under ₦30M</option>
         <option value="30-100">₦30M - ₦100M</option>
@@ -494,12 +494,12 @@ export default function MarketplaceContent() {
         <option value="300-1000">₦300M - ₦1B</option>
         <option value="1000+">Above ₦1B</option>
       </select>
-      <button onClick={(event)=>{window.oppFilter()}} style={{background:'var(--forest)',color:'var(--white)',border:'none',padding:'12px 28px',borderRadius:'var(--radius-sm)',fontFamily:'var(--font-body)',fontSize:'13px',fontWeight:'600',cursor:'pointer',whiteSpace:'nowrap',letterSpacing:'.04em',transition:'background .2s'}} onMouseOver={(event)=>{event.currentTarget.style.background='var(--forest-light)'}} onMouseOut={(event)=>{event.currentTarget.style.background='var(--forest)'}}>Search →</button>
+      <button onClick={(event)=>{window.oppFilter()}} style={{background:'var(--forest)',color:'var(--white)',border:'none',padding:'12px 24px',borderRadius:'var(--radius-sm)',fontFamily:'var(--font-body)',fontSize:'13px',fontWeight:'600',cursor:'pointer',whiteSpace:'nowrap',letterSpacing:'.04em',transition:'background .2s'}} onMouseOver={(event)=>{event.currentTarget.style.background='var(--forest-light)'}} onMouseOut={(event)=>{event.currentTarget.style.background='var(--forest)'}}>Search →</button>
     </div>
   </div>
 
   {/* Source tabs anchored to bottom of hero */}
-  <div style={{background:'rgba(0,0,0,.2)',marginTop:'3rem',borderTop:'1px solid rgba(255,255,255,.08)'}}>
+  <div style={{background:'rgba(0,0,0,.2)',marginTop:'clamp(2rem,3.5vw,3rem)',borderTop:'1px solid rgba(255,255,255,.08)'}}>
     <div className="container">
       <div style={{display:'flex',gap:'0',overflowX:'auto',scrollbarWidth:'none'}} id="source-tabs">
         <button className="src-tab active" data-source="all" onClick={(event)=>{window.switchSource('all',event.currentTarget)}}>All Sources</button>
@@ -1965,7 +1965,7 @@ export default function MarketplaceContent() {
     </div>
 
     {/* ── PROPERTY ALERT SIGNUP ── */}
-    <div style={{marginTop:'2.5rem',background:'var(--forest)',borderRadius:'var(--radius-xl)',padding:'3rem',display:'grid',gridTemplateColumns:'1.2fr 1fr',gap:'3rem',alignItems:'center'}}>
+    <div className="opp-alert-band">
       <div>
         <div className="eyebrow" style={{color:'rgba(201,168,76,.7)'}}>Never Miss An Opportunity</div>
         <h3 style={{color:'var(--white)',fontFamily:'var(--font-display)',fontSize:'2rem',fontWeight:'300',marginBottom:'.75rem'}}>Set a <em style={{fontStyle:'italic',color:'var(--gold-light)'}}>Property Alert</em></h3>

@@ -46,13 +46,12 @@ export default function SiteNav() {
             })}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '.75rem' }}>
+          <div className="nav-actions">
             <CurrencyToggle variant="dropdown" />
             {user && (
               <Link
                 href={user.role === 'AGENT' ? '/agent' : '/admin'}
                 className="nav-cta nav-cta-gold"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               >
                 <span>{user.role === 'AGENT' ? '🛡️' : '⚙️'}</span>
                 <span>{user.role === 'AGENT' ? 'Agent Console' : 'Admin Console'}</span>

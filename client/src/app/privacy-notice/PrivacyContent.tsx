@@ -42,8 +42,9 @@ export default function PrivacyContent() {
 
       <div className="art" id="art-article 4"><div className="art-n">Article 4</div><h3>Why we process your data, and our lawful basis</h3>
       <p>We process personal data only where a lawful basis under the NDPA applies. Each purpose and its basis is set out below.</p>
-      <div style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-md)',overflow:'hidden',margin:'1.2rem 0'}}>
-        <div style={{background:'var(--forest)',padding:'.85rem 1.3rem',display:'grid',gridTemplateColumns:'1.1fr 2fr .9fr'}}>
+      <div className="fdp-table-scroll" style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-md)',margin:'1.2rem 0'}}>
+        <div>
+        <div style={{background:'var(--forest)',padding:'.85rem 1.3rem',display:'grid',gridTemplateColumns:'1.1fr 2fr .9fr',gap:'1rem'}}>
           <div style={{fontSize:'9.5px',letterSpacing:'.14em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'700'}}>Purpose</div>
           <div style={{fontSize:'9.5px',letterSpacing:'.14em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'700'}}>What we do</div>
           <div style={{fontSize:'9.5px',letterSpacing:'.14em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'700'}}>Lawful basis</div>
@@ -55,6 +56,7 @@ export default function PrivacyContent() {
         <div style={{display:'grid',gridTemplateColumns:'1.1fr 2fr .9fr',padding:'.95rem 1.3rem',borderBottom:'1px solid var(--border-light)',background:'var(--white)'}}><div style={{fontSize:'.84rem',fontWeight:'700',color:'var(--forest)'}}>Site security and integrity</div><div style={{fontSize:'.82rem',color:'var(--ink-soft)',lineHeight:'1.65'}}>Protecting this website and our systems from misuse</div><div style={{fontSize:'.82rem',color:'var(--ink)',fontWeight:'600'}}>Legitimate interest</div></div>
         <div style={{display:'grid',gridTemplateColumns:'1.1fr 2fr .9fr',padding:'.95rem 1.3rem',borderBottom:'1px solid var(--border-light)',background:'var(--cream)'}}><div style={{fontSize:'.84rem',fontWeight:'700',color:'var(--forest)'}}>Analytics</div><div style={{fontSize:'.82rem',color:'var(--ink-soft)',lineHeight:'1.65'}}>Understanding how this website is used so we can improve it</div><div style={{fontSize:'.82rem',color:'var(--ink)',fontWeight:'600'}}>Consent</div></div>
         <div style={{display:'grid',gridTemplateColumns:'1.1fr 2fr .9fr',padding:'.95rem 1.3rem',background:'var(--white)'}}><div style={{fontSize:'.84rem',fontWeight:'700',color:'var(--forest)'}}>Market intelligence and updates</div><div style={{fontSize:'.82rem',color:'var(--ink-soft)',lineHeight:'1.65'}}>Sending you reports and opportunity updates where you have asked to receive them</div><div style={{fontSize:'.82rem',color:'var(--ink)',fontWeight:'600'}}>Consent</div></div>
+        </div>
       </div>
       <p>Where we rely on <strong>consent</strong>, you may withdraw it at any time. Withdrawal is as easy as giving consent and does not affect the lawfulness of processing carried out before you withdrew.</p>
       <p>Where we rely on <strong>legitimate interest</strong>, we have assessed that interest against your rights and freedoms and concluded that it does not override them. You may ask us for that assessment.</p></div>
@@ -73,8 +75,9 @@ export default function PrivacyContent() {
 
       <div className="art" id="art-article 8"><div className="art-n">Article 8</div><h3>How long we keep your data</h3>
       <p>We keep personal data no longer than is necessary for the purpose for which it was collected, except where a longer period is required by law or to establish or defend a legal claim.</p>
-      <div style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-md)',overflow:'hidden',margin:'1.2rem 0'}}>
-        <div style={{background:'var(--forest)',padding:'.85rem 1.3rem',display:'grid',gridTemplateColumns:'1.6fr 1fr 1.6fr'}}>
+      <div className="fdp-table-scroll" style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-md)',margin:'1.2rem 0'}}>
+        <div>
+        <div style={{background:'var(--forest)',padding:'.85rem 1.3rem',display:'grid',gridTemplateColumns:'1.6fr 1fr 1.6fr',gap:'1rem'}}>
           <div style={{fontSize:'9.5px',letterSpacing:'.14em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'700'}}>Record</div>
           <div style={{fontSize:'9.5px',letterSpacing:'.14em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'700'}}>Period</div>
           <div style={{fontSize:'9.5px',letterSpacing:'.14em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'700'}}>Why</div>
@@ -84,6 +87,7 @@ export default function PrivacyContent() {
         <div style={{display:'grid',gridTemplateColumns:'1.6fr 1fr 1.6fr',padding:'.9rem 1.3rem',borderBottom:'1px solid var(--border-light)',background:'var(--white)'}}><div style={{fontSize:'.84rem',fontWeight:'600',color:'var(--forest)'}}>Enquiries that do not become engagements</div><div style={{fontSize:'.82rem',color:'var(--ink)'}}>6 months</div><div style={{fontSize:'.82rem',color:'var(--ink-soft)'}}>Storage limitation. Deleted unless you ask us to keep them</div></div>
         <div style={{display:'grid',gridTemplateColumns:'1.6fr 1fr 1.6fr',padding:'.9rem 1.3rem',borderBottom:'1px solid var(--border-light)',background:'var(--cream)'}}><div style={{fontSize:'.84rem',fontWeight:'600',color:'var(--forest)'}}>Marketing consent records</div><div style={{fontSize:'.82rem',color:'var(--ink)'}}>Duration of consent plus 2 years</div><div style={{fontSize:'.82rem',color:'var(--ink-soft)'}}>Evidencing that consent was validly obtained</div></div>
         <div style={{display:'grid',gridTemplateColumns:'1.6fr 1fr 1.6fr',padding:'.9rem 1.3rem',background:'var(--white)'}}><div style={{fontSize:'.84rem',fontWeight:'600',color:'var(--forest)'}}>Website analytics data</div><div style={{fontSize:'.82rem',color:'var(--ink)'}}>6 months</div><div style={{fontSize:'.82rem',color:'var(--ink-soft)'}}>Storage limitation</div></div>
+        </div>
       </div>
       <p>At the end of the applicable period, data is securely deleted or irreversibly anonymised.</p></div>
 

@@ -33,8 +33,9 @@ export default function PlatformContent() {
 
         <h4 style={{marginBottom:'.75rem',fontSize:'1rem',color:'var(--forest)'}}>A. Transaction and agency fees</h4>
         <p className="body-sm" style={{marginBottom:'1rem'}}>Contingent on a completed transaction.</p>
-        <div style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-lg)',overflow:'hidden',marginBottom:'2.5rem'}}>
-          <div style={{background:'var(--forest)',padding:'.9rem 1.5rem',display:'grid',gridTemplateColumns:'1.5fr 2.7fr 1fr'}}>
+        <div className="fdp-table-scroll" style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-lg)',marginBottom:'2.5rem'}}>
+          <div>
+          <div style={{background:'var(--forest)',padding:'.9rem 1.5rem',display:'grid',gridTemplateColumns:'1.5fr 2.7fr 1fr',gap:'1rem'}}>
             <div style={{fontSize:'10px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'600'}}>Revenue Stream</div>
             <div style={{fontSize:'10px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'600'}}>Basis</div>
             <div style={{fontSize:'10px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'600'}}>Fee</div>
@@ -78,12 +79,14 @@ export default function PlatformContent() {
             <div className="body-sm">Where FDP collaborates with another agency on a transaction. Share of FDP&rsquo;s earned commission, agreed in writing before the collaboration begins.</div>
             <div style={{fontSize:'.92rem',fontWeight:'600',color:'var(--ink)'}}>20% - 50%<div style={{fontSize:'10px',fontWeight:'400',color:'var(--ink-muted)',marginTop:'3px'}}>of FDP commission</div></div>
           </div>
+          </div>
         </div>
 
         <h4 style={{marginBottom:'.75rem',fontSize:'1rem',color:'var(--forest)'}}>B. Assurance and advisory fees</h4>
         <p className="body-sm" style={{marginBottom:'1rem'}}><strong style={{color:'var(--forest)'}}>Not contingent on a transaction closing.</strong> Payable on delivery, including where our conclusion is that you should not proceed. That independence is the product.</p>
-        <div style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-lg)',overflow:'hidden',marginBottom:'2.5rem'}}>
-          <div style={{background:'var(--forest)',padding:'.9rem 1.5rem',display:'grid',gridTemplateColumns:'1.5fr 2.7fr 1fr'}}>
+        <div className="fdp-table-scroll" style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-lg)',marginBottom:'2.5rem'}}>
+          <div>
+          <div style={{background:'var(--forest)',padding:'.9rem 1.5rem',display:'grid',gridTemplateColumns:'1.5fr 2.7fr 1fr',gap:'1rem'}}>
             <div style={{fontSize:'10px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'600'}}>Revenue Stream</div>
             <div style={{fontSize:'10px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'600'}}>Basis</div>
             <div style={{fontSize:'10px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'600'}}>Fee</div>
@@ -118,11 +121,13 @@ export default function PlatformContent() {
             <div className="body-sm">Standing advisory on a portfolio or a programme of transactions. Retainer plus an agreed success element, which is never applied to assurance work.</div>
             <div style={{fontSize:'.92rem',fontWeight:'600',color:'var(--ink)'}}>On engagement</div>
           </div>
+          </div>
         </div>
 
         <h4 style={{marginBottom:'.75rem',fontSize:'1rem',color:'var(--forest)'}}>C. Financing, management and recurring fees</h4>
-        <div style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-lg)',overflow:'hidden',marginBottom:'1.5rem'}}>
-          <div style={{background:'var(--forest)',padding:'.9rem 1.5rem',display:'grid',gridTemplateColumns:'1.5fr 2.7fr 1fr'}}>
+        <div className="fdp-table-scroll" style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-lg)',marginBottom:'1.5rem'}}>
+          <div>
+          <div style={{background:'var(--forest)',padding:'.9rem 1.5rem',display:'grid',gridTemplateColumns:'1.5fr 2.7fr 1fr',gap:'1rem'}}>
             <div style={{fontSize:'10px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'600'}}>Revenue Stream</div>
             <div style={{fontSize:'10px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'600'}}>Basis</div>
             <div style={{fontSize:'10px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'600'}}>Fee</div>
@@ -156,6 +161,7 @@ export default function PlatformContent() {
             <div style={{fontSize:'.86rem',fontWeight:'600',color:'var(--forest)'}}>Developer &amp; Institutional Advisory</div>
             <div className="body-sm">Institutional readiness assessment, enlistment preparation, and buyer onboarding partnership for enlisted developments.</div>
             <div style={{fontSize:'.92rem',fontWeight:'600',color:'var(--ink)'}}>On engagement</div>
+          </div>
           </div>
         </div>
 
