@@ -39,6 +39,9 @@ export default function CurrencyToggle({ variant = 'dropdown', className = '' }:
           border: '1px solid var(--border)',
           boxShadow: '0 1px 3px rgba(13,43,30,.04)',
           gap: '2px',
+          maxWidth: '100%',
+          overflowX: 'auto',
+          WebkitOverflowScrolling: 'touch',
         }}
         role="group"
         aria-label="Select currency"

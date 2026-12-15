@@ -12,12 +12,12 @@ export default function DevelopersContent() {
 
       <div className="grid-2">
         <div><div className="eyebrow">Our Partnership Model</div><h2>Credibility is our most valuable asset - yours too.</h2><div className="gold-divider"></div><p className="lead">Our developer partnerships cover off-plan structuring, joint venture frameworks, landbank advisory, developer due diligence, and introductions to institutional and diaspora capital actively seeking credible opportunities.</p><p style={{marginTop:'1.25rem',color:'var(--ink-soft)',lineHeight:'1.75'}}>We partner exclusively with developers whose documentation, track record, and development standards meet our criteria. This selectivity is deliberate - and it is precisely what makes our endorsement meaningful to the buyers and investors we serve.</p><Link href="/contact" className="btn btn-primary" style={{marginTop:'2rem'}}>Initiate a Partnership Conversation</Link></div>
-        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
+        <div className="dev-cards-grid">
           <div className="card"><h4 className="mb-2">Off-Plan Advisory</h4><p className="body-sm">Structure your off-plan offering for institutional and diaspora buyers with rigour and credibility.</p></div>
           <div className="card"><h4 className="mb-2">Joint Ventures</h4><p className="body-sm">Land without capital or capital without land - we bridge both parties with structured frameworks.</p></div>
           <div className="card"><h4 className="mb-2">Landbank Advisory</h4><p className="body-sm">Maximise value from your existing land holdings with intelligent positioning and timing strategy.</p></div>
           <div className="card"><h4 className="mb-2">Investor Introductions</h4><p className="body-sm">Qualified domestic and diaspora capital, actively seeking credible, well-structured opportunities.</p></div>
-          <div className="card" style={{gridColumn:'span 2'}}><h4 className="mb-2">Developer Due Diligence Support</h4><p className="body-sm">We help you build the documentation and verification infrastructure that serious buyers and institutional investors expect. Our involvement from the design stage sets the standard for the entire project.</p></div>
+          <div className="card dev-card-wide"><h4 className="mb-2">Developer Due Diligence Support</h4><p className="body-sm">We help you build the documentation and verification infrastructure that serious buyers and institutional investors expect. Our involvement from the design stage sets the standard for the entire project.</p></div>
         </div>
       </div>
     </div>

@@ -2068,16 +2068,16 @@ export default function MarketplaceContent() {
   style={{display:'none',position:'fixed',inset:'0',zIndex:'1000',background:'rgba(0,0,0,.6)',backdropFilter:'blur(6px)',WebkitBackdropFilter:'blur(6px)',alignItems:'center',justifyContent:'center',padding:'1rem'}}
 >
   <div style={{background:'var(--white)',borderRadius:'var(--radius-xl)',maxWidth:'560px',width:'100%',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(0,0,0,.35)',position:'relative'}}>
-    <div style={{background:'var(--forest)',padding:'2rem 2rem 1.5rem',borderRadius:'var(--radius-xl) var(--radius-xl) 0 0'}}>
-      <button onClick={(event)=>{window.closeEnquiry()}} style={{position:'absolute',top:'1.25rem',right:'1.25rem',background:'rgba(255,255,255,.12)',border:'none',color:'white',width:'32px',height:'32px',borderRadius:'50%',cursor:'pointer',fontSize:'16px',display:'flex',alignItems:'center',justifyContent:'center'}}>✕</button>
+    <div style={{background:'var(--forest)',padding:'clamp(1.25rem,3vw,2rem) clamp(1.25rem,3vw,2rem) 1.35rem',borderRadius:'var(--radius-xl) var(--radius-xl) 0 0'}}>
+      <button onClick={(event)=>{window.closeEnquiry()}} style={{position:'absolute',top:'1.1rem',right:'1.1rem',background:'rgba(255,255,255,.12)',border:'none',color:'white',width:'32px',height:'32px',borderRadius:'50%',cursor:'pointer',fontSize:'16px',display:'flex',alignItems:'center',justifyContent:'center'}}>✕</button>
       <div style={{fontSize:'10px',letterSpacing:'.2em',textTransform:'uppercase',color:'rgba(201,168,76,.7)',marginBottom:'.5rem'}}>Property Enquiry</div>
-      <div id="modal-title" style={{fontFamily:'var(--font-display)',fontSize:'1.35rem',color:'white',fontWeight:'400',lineHeight:'1.25',marginBottom:'.25rem'}}>Property Name</div>
+      <div id="modal-title" style={{fontFamily:'var(--font-display)',fontSize:'clamp(1.15rem,2.4vw,1.35rem)',color:'white',fontWeight:'400',lineHeight:'1.25',marginBottom:'.25rem',paddingRight:'2rem'}}>Property Name</div>
       <div style={{display:'flex',gap:'1rem',alignItems:'center',flexWrap:'wrap'}}>
         <span id="modal-price" style={{fontFamily:'var(--font-body), system-ui, sans-serif',fontSize:'1.35rem',fontWeight:'700',letterSpacing:'-0.02em',fontVariantNumeric:'tabular-nums',color:'var(--gold-light)'}}>₦ -</span>
         <span id="modal-source" style={{fontSize:'11px',background:'rgba(201,168,76,.2)',color:'var(--gold-light)',padding:'3px 10px',borderRadius:'50px',letterSpacing:'.08em'}}></span>
       </div>
     </div>
-    <form onSubmit={handleEnquirySubmit} style={{padding:'2rem',display:'flex',flexDirection:'column',gap:'1rem'}}>
+    <form onSubmit={handleEnquirySubmit} style={{padding:'clamp(1.2rem,3vw,2rem)',display:'flex',flexDirection:'column',gap:'1rem'}}>
       {enquiryDraftRestored && (
         <div style={{
           background: 'rgba(201,168,76,.12)',
@@ -2113,7 +2113,7 @@ export default function MarketplaceContent() {
           ⚠️ {submitError}
         </div>
       )}
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
+      <div className="form-grid">
         <div>
           <label className="form-label">First Name *</label>
           <input
@@ -2351,7 +2351,7 @@ export default function MarketplaceContent() {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Photo Carousel Header */}
-        <div style={{ position: 'relative', height: '360px', background: '#0d2b1e', overflow: 'hidden' }}>
+        <div style={{ position: 'relative', height: 'clamp(200px, 42vw, 360px)', background: '#0d2b1e', overflow: 'hidden' }}>
           <img
             src={currentPhoto}
             alt={detailListing.title}
@@ -2473,7 +2473,7 @@ export default function MarketplaceContent() {
         )}
 
         {/* Property Dossier Body */}
-        <div style={{ padding: '24px 28px' }}>
+        <div style={{ padding: 'clamp(16px, 3vw, 28px)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap', marginBottom: '16px' }}>
             <div>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>

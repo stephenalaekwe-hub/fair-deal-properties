@@ -932,7 +932,7 @@ export default function InspectionsContent() {
               onChange={(e) => setTrackRefInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') void handleTrackLookup(); }}
               placeholder="FDP-INS-XXXXXX"
-              style={{flex:'1',minWidth:'220px',fontFamily:'var(--font-mono)',fontSize:'13px',padding:'12px 15px',border:'1px solid var(--border)',borderRadius:'var(--radius-sm)',outline:'none',textTransform:'uppercase'}}
+              style={{flex:'1',minWidth:'min(220px, 100%)',fontFamily:'var(--font-mono)',fontSize:'13px',padding:'12px 15px',border:'1px solid var(--border)',borderRadius:'var(--radius-sm)',outline:'none',textTransform:'uppercase'}}
             />
             <button
               className="btn btn-primary"

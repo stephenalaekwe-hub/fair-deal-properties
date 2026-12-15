@@ -233,7 +233,7 @@ export default function AgentEnquiriesPage() {
 
               <form onSubmit={handleSave}>
                 <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '12.5px' }}>
+                  <div className="modal-grid-2" style={{ fontSize: '12.5px' }}>
                     <div>
                       <span style={{ color: '#64748b' }}>Client: </span>
                       <strong>{modalClientName}</strong>

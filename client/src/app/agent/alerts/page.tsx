@@ -215,7 +215,7 @@ export default function AgentAlertsPage() {
 
               <form onSubmit={handleSave}>
                 <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '16px', fontSize: '13px' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                  <div className="modal-grid-2">
                     <div style={{ gridColumn: '1 / -1' }}>
                       <span style={{ color: '#64748b' }}>Subscriber Email: </span>
                       <strong>{subscriberEmail}</strong>

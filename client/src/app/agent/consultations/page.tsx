@@ -233,7 +233,7 @@ export default function AgentConsultationsPage() {
             <form onSubmit={handleSave} style={{ padding: '24px' }}>
               {/* Client Details Card */}
               <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '20px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontSize: '13px' }}>
+                <div className="modal-grid-2" style={{ fontSize: '13px' }}>
                   <div>
                     <span style={{ color: '#64748b', fontSize: '11px', display: 'block' }}>Client Name</span>
                     <strong>{activeModal.clientName || activeModal.payload?.fullName || activeModal.payload?.name || 'Anonymous'}</strong>
