@@ -131,6 +131,25 @@ export function parseNgnPrice(raw?: string): number | null {
 }
 
 /**
+ * Formats NGN millions cleanly into compact shorthand (e.g. 320 -> "₦320M", 18.5 -> "₦18.5M", 1200 -> "₦1.2B")
+ * so property cards never overflow or clip action buttons.
+ */
+export function formatCompactNgn(millions: number, hasPlus = false): string {
+  if (!Number.isFinite(millions) || millions <= 0) return '';
+  let formatted = '';
+  if (millions >= 1000) {
+    const billions = millions / 1000;
+    formatted = `₦${billions.toLocaleString('en-US', { maximumFractionDigits: 2 })}B`;
+  } else if (millions >= 1) {
+    formatted = `₦${millions.toLocaleString('en-US', { maximumFractionDigits: 1 })}M`;
+  } else {
+    const thousands = Math.round(millions * 1000);
+    formatted = `₦${thousands.toLocaleString('en-US')}K`;
+  }
+  return hasPlus ? `${formatted}+` : formatted;
+}
+
+/**
  * Formats a given price (in NGN millions or raw display) into the chosen currency.
  */
 export function formatCurrencyPrice(
@@ -139,30 +158,31 @@ export function formatCurrencyPrice(
   target: CurrencyCode
 ): string {
   const info = CURRENCIES[target];
-
-  // If target is NGN, keep the original raw display if available
-  if (target === 'NGN') {
-    if (rawDisplay && rawDisplay.trim()) return rawDisplay;
-    if (priceMillionsNGN != null) {
-      if (priceMillionsNGN >= 1000) {
-        return `₦${(priceMillionsNGN / 1000).toFixed(1).replace(/\.0$/, '')}B`;
-      }
-      return `₦${priceMillionsNGN.toLocaleString('en-US', { maximumFractionDigits: 1 })}M`;
-    }
-    return '';
-  }
+  const hasPlus = rawDisplay ? rawDisplay.includes('+') : false;
 
   // Determine millions value
-  let millions = priceMillionsNGN;
+  let millions =
+    priceMillionsNGN != null && !isNaN(priceMillionsNGN) && priceMillionsNGN > 0
+      ? priceMillionsNGN
+      : null;
   if (millions == null && rawDisplay) {
     millions = parseNgnPrice(rawDisplay);
+  }
+
+  // If target is NGN, always display compact ₦xxM / ₦x.xB format for clean card alignment
+  if (target === 'NGN') {
+    const isRange = Boolean(rawDisplay && /[–—-]\s*₦|\bto\s*₦/i.test(rawDisplay));
+    if (isRange && rawDisplay) return rawDisplay;
+    if (millions != null && !isNaN(millions) && millions > 0) {
+      return formatCompactNgn(millions, hasPlus);
+    }
+    return rawDisplay?.trim() || '';
   }
 
   if (millions == null || isNaN(millions)) {
     return rawDisplay || '';
   }
 
-  const hasPlus = rawDisplay ? rawDisplay.includes('+') : false;
   const totalNGN = millions * 1_000_000;
   const foreignVal = totalNGN / info.rate;
 

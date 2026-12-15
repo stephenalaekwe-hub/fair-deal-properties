@@ -1018,7 +1018,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd has passed FDP partner vetting. FDP provides independent advisory - not developer sales. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (12-18 mo. plan)</div><div className="opp-price">₦80,025,484</div></div>
+            <div><div className="opp-price-label">Price (12-18 mo. plan)</div><div className="opp-price">₦80M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase I - 2-Bedroom Apartment')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase I - 2-Bedroom Apartment','₦80,025,484','Mshel Homes via FDP')}}>Enquire</button>
@@ -1053,7 +1053,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd has passed FDP partner vetting. FDP provides independent advisory - not developer sales. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (12-18 mo. plan)</div><div className="opp-price">₦102,199,875</div></div>
+            <div><div className="opp-price-label">Price (12-18 mo. plan)</div><div className="opp-price">₦102.2M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase I - 3-Bedroom Apartment')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase I - 3-Bedroom Apartment','₦102,199,875','Mshel Homes via FDP')}}>Enquire</button>
@@ -1089,7 +1089,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd has passed FDP partner vetting. FDP provides independent advisory - not developer sales. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦54,432,000</div></div>
+            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦54.4M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase II Land - 500SQM · 5-Bed Fully Detached Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase II Land - 500SQM · 5-Bed Fully Detached Duplex','₦54,432,000','Mshel Homes via FDP')}}>Enquire</button>
@@ -1124,7 +1124,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd has passed FDP partner vetting. FDP provides independent advisory - not developer sales. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦16,329,600</div></div>
+            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦16.3M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase II Land - 150SQM · 3-Bed Terrace Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase II Land - 150SQM · 3-Bed Terrace Duplex','₦16,329,600','Mshel Homes via FDP')}}>Enquire</button>
@@ -1159,7 +1159,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd has passed FDP partner vetting. FDP provides independent advisory - not developer sales. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦27,216,000</div></div>
+            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦27.2M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase II Land - 250SQM · 4-Bed Semi-Detached Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase II Land - 250SQM · 4-Bed Semi-Detached Duplex','₦27,216,000','Mshel Homes via FDP')}}>Enquire</button>
@@ -1194,7 +1194,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd has passed FDP partner vetting. FDP provides independent advisory - not developer sales. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦38,102,400</div></div>
+            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦38.1M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase II Land - 350SQM · 4-Bed Fully Detached Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase II Land - 350SQM · 4-Bed Fully Detached Duplex','₦38,102,400','Mshel Homes via FDP')}}>Enquire</button>
@@ -1229,7 +1229,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd has passed FDP partner vetting. FDP provides independent advisory - not developer sales. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦43,740,000</div></div>
+            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦43.7M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase II Land - 450SQM · 1-Bed Block of Apartments')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase II Land - 450SQM · 1-Bed Block of Apartments','₦43,740,000','Mshel Homes via FDP')}}>Enquire</button>
@@ -1264,7 +1264,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd has passed FDP partner vetting. FDP provides independent advisory - not developer sales. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦108,864,000</div></div>
+            <div><div className="opp-price-label">Price (4-8 mo. plan)</div><div className="opp-price">₦108.9M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase II Land - 1000SQM · 3-Bed Block of Apartments')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase II Land - 1000SQM · 3-Bed Block of Apartments','₦108,864,000','Mshel Homes via FDP')}}>Enquire</button>
@@ -1300,7 +1300,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦49,988,480</div></div>
+            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦50M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase III - 1-Bed Apartment')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase III - 1-Bed Apartment','₦49,988,480','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1335,7 +1335,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦76,538,817</div></div>
+            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦76.5M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase III - 2-Bed Apartment')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase III - 2-Bed Apartment','₦76,538,817','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1370,7 +1370,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦97,551,073</div></div>
+            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦97.6M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase III - 3-Bed Apartment')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase III - 3-Bed Apartment','₦97,551,073','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1405,7 +1405,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦335,922,609</div></div>
+            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦335.9M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Phase III - 1-Bed Block of Apartments (6 Units)')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Phase III - 1-Bed Block of Apartments (6 Units)','₦335,922,609','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1440,7 +1440,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦512,324,851</div></div>
+            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦512.3M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Phase III - 2-Bed Block of Apartments (6 Units)')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Phase III - 2-Bed Block of Apartments (6 Units)','₦512,324,851','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1475,7 +1475,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦655,543,211</div></div>
+            <div><div className="opp-price-label">12 to 18 months plan available</div><div className="opp-price">₦655.5M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Phase III - 3-Bed Block of Apartments (6 Units)')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Phase III - 3-Bed Block of Apartments (6 Units)','₦655,543,211','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1510,7 +1510,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦7,481,250</div></div>
+            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦7.5M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Phase III Estate Land - Azure 150SQM · 3-Bed Terrace Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Phase III Estate Land - Azure 150SQM · 3-Bed Terrace Duplex','₦7,481,250','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1545,7 +1545,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦12,468,750</div></div>
+            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦12.5M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Phase III Estate Land - Starry 250SQM · 3-Bed Semi-Det. Pent House')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Phase III Estate Land - Starry 250SQM · 3-Bed Semi-Det. Pent House','₦12,468,750','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1580,7 +1580,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦14,960,938</div></div>
+            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦15M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Phase III Estate Land - 350SQM · 4-Bed Fully Detached Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Phase III Estate Land - 350SQM · 4-Bed Fully Detached Duplex','₦14,960,938','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1615,7 +1615,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦24,937,500</div></div>
+            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦24.9M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Phase III Estate Land - 500SQM · 5-Bed Fully Detached Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Phase III Estate Land - 500SQM · 5-Bed Fully Detached Duplex','₦24,937,500','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1650,7 +1650,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦37,400,000</div></div>
+            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦37.4M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Phase III Estate Land - 750SQM · 2-Bed Block of Apartments')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Phase III Estate Land - 750SQM · 2-Bed Block of Apartments','₦37,400,000','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1685,7 +1685,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦49,867,188</div></div>
+            <div><div className="opp-price-label">4 to 18 months plan available</div><div className="opp-price">₦49.9M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Phase III Estate Land - 1000SQM · 7-Bed Fully Detached Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Phase III Estate Land - 1000SQM · 7-Bed Fully Detached Duplex','₦49,867,188','Mshel Homes Phase III via FDP')}}>Enquire</button>
@@ -1720,7 +1720,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (6-12 mo. plan)</div><div className="opp-price">₦8,250,000</div></div>
+            <div><div className="opp-price-label">Price (6-12 mo. plan)</div><div className="opp-price">₦8.3M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase V Land - 150SQM · 3-Bed Terrace Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase V Land - 150SQM · 3-Bed Terrace Duplex','₦8,250,000','Mshel Homes Phase V via FDP')}}>Enquire</button>
@@ -1754,7 +1754,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (6-12 mo. plan)</div><div className="opp-price">₦13,750,000</div></div>
+            <div><div className="opp-price-label">Price (6-12 mo. plan)</div><div className="opp-price">₦13.8M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase V Land - 250SQM · 4-Bed Semi-Detached Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase V Land - 250SQM · 4-Bed Semi-Detached Duplex','₦13,750,000','Mshel Homes Phase V via FDP')}}>Enquire</button>
@@ -1788,7 +1788,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (6-12 mo. plan)</div><div className="opp-price">₦19,250,000</div></div>
+            <div><div className="opp-price-label">Price (6-12 mo. plan)</div><div className="opp-price">₦19.3M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase V Land - 350SQM · 4-Bed Fully Detached Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase V Land - 350SQM · 4-Bed Fully Detached Duplex','₦19,250,000','Mshel Homes Phase V via FDP')}}>Enquire</button>
@@ -1822,7 +1822,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (6-12 mo. plan)</div><div className="opp-price">₦27,500,000</div></div>
+            <div><div className="opp-price-label">Price (6-12 mo. plan)</div><div className="opp-price">₦27.5M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase V Land - 500SQM · 5-Bed Fully Detached Duplex')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase V Land - 500SQM · 5-Bed Fully Detached Duplex','₦27,500,000','Mshel Homes Phase V via FDP')}}>Enquire</button>
@@ -1856,7 +1856,7 @@ export default function MarketplaceContent() {
             <div className="opp-partner-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mshel Homes Ltd - FDP vetted partner. FDP provides independent advisory. Advisory fee applies to facilitated engagements.</div>
           </div>
           <div className="opp-card-footer">
-            <div><div className="opp-price-label">Price (6-12 mo. plan)</div><div className="opp-price">₦55,000,000</div></div>
+            <div><div className="opp-price-label">Price (6-12 mo. plan)</div><div className="opp-price">₦55M</div></div>
             <div style={{display:'flex',gap:'.5rem'}}>
               <button className="opp-save-btn" onClick={(event)=>{window.saveProperty(event.currentTarget,'Hutu Exclusive Phase V Land - 1000SQM · Luxury Villa / Block Plot')}} title="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               <button className="opp-enquire-btn" onClick={(event)=>{window.openEnquiry('Hutu Exclusive Phase V Land - 1000SQM · Luxury Villa / Block Plot','₦55,000,000','Mshel Homes Phase V via FDP')}}>Enquire</button>
@@ -2513,6 +2513,13 @@ export default function MarketplaceContent() {
               <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--forest)' }}>
                 {formatPrice(detailListing.priceMillionsNGN, detailListing.priceDisplay)}
               </div>
+              {currency === 'NGN' &&
+                detailListing.priceDisplay &&
+                detailListing.priceDisplay !== formatPrice(detailListing.priceMillionsNGN, detailListing.priceDisplay) && (
+                  <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px', fontVariantNumeric: 'tabular-nums' }}>
+                    Exact: {detailListing.priceDisplay}
+                  </div>
+                )}
             </div>
           </div>
 

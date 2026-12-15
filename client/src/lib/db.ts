@@ -297,8 +297,16 @@ export function inferMillionsFromDisplay(priceDisplay?: string | null): number |
 
 export function formatNairaDisplayFromMillions(millions?: number | null): string {
   if (millions === null || millions === undefined || Number.isNaN(Number(millions))) return '';
-  const naira = Math.round(Number(millions) * 1000000);
-  return `₦${naira.toLocaleString('en-NG')}`;
+  const m = Number(millions);
+  if (m <= 0) return '';
+  if (m >= 1000) {
+    const billions = m / 1000;
+    return `₦${billions.toLocaleString('en-US', { maximumFractionDigits: 2 })}B`;
+  }
+  if (m >= 1) {
+    return `₦${m.toLocaleString('en-US', { maximumFractionDigits: 1 })}M`;
+  }
+  return `₦${Math.round(m * 1000).toLocaleString('en-US')}K`;
 }
 
 export async function getLiveListings(filters: {

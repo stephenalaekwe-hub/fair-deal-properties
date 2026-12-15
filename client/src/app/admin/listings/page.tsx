@@ -31,8 +31,13 @@ function inferMillions(displayStr: string): string {
 function formatFullNairaFromMillions(valStr: string): string {
   const n = parseFloat(valStr);
   if (Number.isNaN(n) || n <= 0) return '';
-  const full = Math.round(n * 1000000);
-  return `₦${full.toLocaleString('en-NG')}`;
+  if (n >= 1000) {
+    return `₦${(n / 1000).toLocaleString('en-US', { maximumFractionDigits: 2 })}B`;
+  }
+  if (n >= 1) {
+    return `₦${n.toLocaleString('en-US', { maximumFractionDigits: 1 })}M`;
+  }
+  return `₦${Math.round(n * 1000).toLocaleString('en-US')}K`;
 }
 
 export default function AdminListingsPage() {
