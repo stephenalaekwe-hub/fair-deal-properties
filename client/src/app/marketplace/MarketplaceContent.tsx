@@ -242,8 +242,6 @@ export default function MarketplaceContent() {
             inspectBtn.href = `/inspections?property=${encodeURIComponent(live.title)}&location=${encodeURIComponent(live.location || live.city || 'Abuja FCT - within city')}`;
             inspectBtn.textContent = 'Inspect';
             inspectBtn.title = 'Request an independent physical inspection on this property';
-            inspectBtn.style.cssText =
-              'display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid var(--forest);border-radius:var(--radius-sm);font-size:11px;font-weight:600;color:var(--forest);background:transparent;text-decoration:none;white-space:nowrap;flex-shrink:0;';
             btnParent.insertBefore(inspectBtn, enquireBtn);
           }
         }
@@ -558,7 +556,7 @@ export default function MarketplaceContent() {
     </div>
 
     {/* ══════════ LISTING CARDS GRID ══════════ */}
-    <div id="opp-grid" style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1.5rem'}}>
+    <div id="opp-grid" className="opp-grid-layout">
 
       {/* ─ DYNAMICALLY PUBLISHED ADMIN LISTINGS ─ */}
       {customListings.map((item) => {
@@ -643,14 +641,14 @@ export default function MarketplaceContent() {
                 </div>
               )}
             </div>
-            <div className="opp-card-footer">
+              <div className="opp-card-footer">
               <div>
-                <div className="opp-price-label">{item.priceLabel || 'Asking Price'}</div>
+                <div className="opp-price-label" title={item.priceLabel || 'Asking Price'}>{item.priceLabel || 'Asking Price'}</div>
                 <div className="opp-price" data-original={item.priceDisplay}>
                   {formatPrice(item.priceMillionsNGN, item.priceDisplay)}
                 </div>
               </div>
-              <div style={{display:'flex',gap:'.38rem',alignItems:'center',flexShrink:0,marginLeft:'auto'}}>
+              <div>
                 <button
                   className="opp-save-btn"
                   onClick={(event) => { window.saveProperty(event.currentTarget, item.title); }}
@@ -660,21 +658,8 @@ export default function MarketplaceContent() {
                 </button>
                 <Link
                   href={`/inspections?property=${encodeURIComponent(item.title)}&location=${encodeURIComponent(item.location || item.city || 'Abuja FCT - within city')}`}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '7px 10px',
-                    border: '1px solid var(--forest)',
-                    borderRadius: 'var(--radius-sm)',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    color: 'var(--forest)',
-                    background: 'transparent',
-                    textDecoration: 'none',
-                    whiteSpace: 'nowrap',
-                    flexShrink: 0,
-                  }}
+                  className="opp-inspect-link-btn"
+                  title="Request an independent physical inspection on this property"
                 >
                   Inspect
                 </Link>
@@ -988,7 +973,7 @@ export default function MarketplaceContent() {
       </div>
 
       {/* Unified Hutu Listings Grid */}
-      <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1.5rem'}} id="hutu-unified-grid">
+      <div className="opp-grid-layout" id="hutu-unified-grid">
 
         {/* ── PHASE I LISTINGS ── */}
         <div className="opp-card" style={{display: isHutuVisible('phase-1','apartment') ? 'flex' : 'none'}} data-source="developer" data-type="residential" data-city="abuja" data-diaspora="true" data-mortgage="false" data-affordable="false" data-offplan="true" data-price="80" data-date="2026-05-15">
