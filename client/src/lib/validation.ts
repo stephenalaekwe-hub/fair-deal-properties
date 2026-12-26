@@ -34,11 +34,11 @@ export function isValidPhone(val: string): boolean {
 
 /**
  * Sanitizes name fields:
- * Permits letters, hyphens, apostrophes, and spaces. Strips numbers and code symbols.
+ * Permits letters, periods (for titles/initials like Dr., Mr., J.), hyphens, apostrophes, and spaces.
  */
 export function sanitizeName(val: string): string {
   if (!val) return '';
-  return val.replace(/[^a-zA-ZÀ-ÿ\s'-]/g, '');
+  return val.replace(/[^a-zA-ZÀ-ÿ\s'.-]/g, '');
 }
 
 /**
@@ -47,13 +47,21 @@ export function sanitizeName(val: string): string {
 export function isValidName(val: string): boolean {
   if (!val) return false;
   const trimmed = val.trim();
-  return trimmed.length >= 2 && /^[a-zA-ZÀ-ÿ\s'-]+$/.test(trimmed);
+  return trimmed.length >= 2 && /^[a-zA-ZÀ-ÿ\s'.-]+$/.test(trimmed);
+}
+
+/**
+ * Validates standard email format consistently across client and server.
+ */
+export function isValidEmail(val: string): boolean {
+  if (!val) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
 }
 
 const name = z.string().trim()
   .min(2, 'Name must be at least 2 characters')
   .max(120)
-  .regex(/^[a-zA-ZÀ-ÿ\s'-]+$/, 'Name may only contain letters, spaces, hyphens, and apostrophes');
+  .regex(/^[a-zA-ZÀ-ÿ\s'.-]+$/, 'Name may only contain letters, spaces, periods, hyphens, and apostrophes');
 
 const email = z.string().trim().toLowerCase().email('A valid email address is required').max(160);
 
@@ -71,21 +79,29 @@ const requiredPhone = z.string().trim()
     message: 'Phone / WhatsApp may contain digits only (7 to 16 digits, with optional leading +)',
   });
 
-const message = z.string().trim().min(10, 'Please give us a little more detail').max(4000);
+const message = z.string().trim().min(3, 'Please tell us briefly how we can help').max(4000);
 
-/** Explicit, unbundled, affirmative consent. GAID 2025 does not accept a pre-ticked box. */
+/** Explicit, unbundled, affirmative consent for marketing/opt-in endpoints. */
 const consent = z.literal(true, { message: 'Consent is required before we may process this request' });
 
+/**
+ * Contact & consultation schema.
+ * Per FDP-IT-06 (NDPA 2023 s.25(1)(b)(i) & s.43(1)(b)), responding to an enquiry
+ * rests on pre-contract steps rather than consent; acknowledgement is optional and
+ * never blocks submission.
+ */
 export const contactSchema = z.object({
   name,
   email,
   phone,
   preferredDate: z.string().trim().max(40).optional(),
+  profile: z.string().trim().max(120).optional(),
+  budget: z.string().trim().max(80).optional(),
   subject: z.string().trim().max(160).optional(),
   interest: z.enum(['buying', 'selling', 'financing', 'diaspora', 'developer',
                     'inspection', 'assurance', 'other']).default('other'),
   message,
-  consent,
+  consent: z.boolean().optional().default(false),
 }).strict();
 
 export const enquirySchema = z.object({
@@ -98,7 +114,7 @@ export const enquirySchema = z.object({
   verificationStatus: z.string().trim().max(80).optional(),
   message: z.string().trim().max(2000).optional(),
   financingRequired: z.boolean().default(false),
-  consent,
+  consent: z.boolean().optional().default(false),
 }).strict();
 
 export const alertSchema = z.object({

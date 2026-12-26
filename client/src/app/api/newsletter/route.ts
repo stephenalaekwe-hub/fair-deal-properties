@@ -18,15 +18,23 @@ export async function POST(req: Request) {
     userAgent: req.headers.get('user-agent'),
   });
 
-  auditLog({
-    event: 'newsletter.subscribed',
-    reference: rec.reference,
-    lawfulBasis: 'consent',
-    retentionMonths: RETENTION['newsletter'].months,
-    retentionBasis: RETENTION['newsletter'].basis,
-  });
+  try {
+    auditLog({
+      event: 'newsletter.subscribed',
+      reference: rec.reference,
+      lawfulBasis: 'consent',
+      retentionMonths: RETENTION['newsletter'].months,
+      retentionBasis: RETENTION['newsletter'].basis,
+    });
+  } catch (err: any) {
+    console.warn('[fdp:newsletter] Audit warning:', err?.message || err);
+  }
 
-  await notify(composeInternalAlert(rec));
+  try {
+    await notify(composeInternalAlert(rec));
+  } catch (err: any) {
+    console.warn('[fdp:newsletter] Notify warning:', err?.message || err);
+  }
 
 
 

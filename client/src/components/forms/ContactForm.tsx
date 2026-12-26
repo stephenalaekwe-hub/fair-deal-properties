@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { sanitizePhone, isValidPhone, sanitizeName } from '@/lib/validation';
+import { sanitizePhone, isValidPhone, sanitizeName, isValidEmail } from '@/lib/validation';
 
 /**
  * Contact form.
@@ -124,6 +124,8 @@ export default function ContactForm() {
 
     const first = formValues.firstName.trim();
     const last = formValues.lastName.trim();
+    const cleanEmail = formValues.email.trim();
+    const cleanPhone = sanitizePhone(formValues.phone);
 
     if (!first || first.length < 2) {
       setError('Please provide a valid first name (at least 2 letters).');
@@ -135,8 +137,13 @@ export default function ContactForm() {
       setState('error');
       return;
     }
-    if (formValues.phone && !isValidPhone(formValues.phone)) {
-      setError('Phone / WhatsApp must contain numbers only (7 to 16 digits, e.g. 08012345678 or +2348012345678).');
+    if (!isValidEmail(cleanEmail)) {
+      setError('Please enter a valid email address so our advisor can respond to you.');
+      setState('error');
+      return;
+    }
+    if (cleanPhone && !isValidPhone(cleanPhone)) {
+      setError('Phone / WhatsApp must contain 7 to 16 digits (e.g. 08012345678 or +2348012345678).');
       setState('error');
       return;
     }
@@ -146,9 +153,22 @@ export default function ContactForm() {
     const budget = formValues.budget;
     const note = formValues.message.trim();
 
-    // Profile and budget are part of the enquiry, so they travel in the message body
-    // rather than as separate stored fields. Nothing is collected that the purpose
-    // does not need - NDPA 2023 s.24(1)(c).
+    if (!profile) {
+      setError('Please select your profile under "I am a...".');
+      setState('error');
+      return;
+    }
+    if (!interest) {
+      setError('Please select your Primary Interest.');
+      setState('error');
+      return;
+    }
+    if (!note || note.length < 3) {
+      setError('Please include a brief message or question so we can prepare for your consultation.');
+      setState('error');
+      return;
+    }
+
     const message = [
       note,
       profile ? `\n\nProfile: ${profile}` : '',
@@ -162,9 +182,11 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: `${first} ${last}`.trim(),
-          email: formValues.email.trim(),
-          phone: formValues.phone.trim() || undefined,
+          email: cleanEmail,
+          phone: cleanPhone || undefined,
           preferredDate: formValues.preferredDate || undefined,
+          profile: profile || undefined,
+          budget: budget || undefined,
           subject: interest || undefined,
           interest: interestKey(interest),
           message,
@@ -307,7 +329,7 @@ export default function ContactForm() {
 
       <div className="form-grid">
         <div className="form-group">
-          <label className="form-label" htmlFor="c-first">First Name</label>
+          <label className="form-label" htmlFor="c-first">First Name *</label>
           <input
             id="c-first"
             name="firstName"
@@ -321,7 +343,7 @@ export default function ContactForm() {
           />
         </div>
         <div className="form-group">
-          <label className="form-label" htmlFor="c-last">Last Name</label>
+          <label className="form-label" htmlFor="c-last">Last Name *</label>
           <input
             id="c-last"
             name="lastName"
@@ -337,7 +359,7 @@ export default function ContactForm() {
       </div>
 
       <div className="form-group">
-        <label className="form-label" htmlFor="c-email">Email Address</label>
+        <label className="form-label" htmlFor="c-email">Email Address *</label>
         <input
           id="c-email"
           name="email"
@@ -352,14 +374,13 @@ export default function ContactForm() {
       </div>
 
       <div className="form-group">
-        <label className="form-label" htmlFor="c-phone">Phone / WhatsApp (numbers only)</label>
+        <label className="form-label" htmlFor="c-phone">Phone / WhatsApp (Optional)</label>
         <input
           id="c-phone"
           name="phone"
           type="tel"
           inputMode="tel"
-          pattern="^\+?[0-9]{7,16}$"
-          maxLength={16}
+          maxLength={20}
           className="form-input"
           placeholder="08012345678 or +2348012345678"
           autoComplete="tel"
@@ -369,12 +390,11 @@ export default function ContactForm() {
       </div>
 
       <div className="form-group">
-        <label className="form-label" htmlFor="c-date">Preferred Consultation Date</label>
+        <label className="form-label" htmlFor="c-date">Preferred Consultation Date (Optional)</label>
         <input
           id="c-date"
           name="preferredDate"
           type="date"
-          min={new Date().toISOString().split('T')[0]}
           className="form-input"
           value={formValues.preferredDate}
           onChange={handleChange}
@@ -382,7 +402,7 @@ export default function ContactForm() {
       </div>
 
       <div className="form-group">
-        <label className="form-label" htmlFor="c-profile">I am a...</label>
+        <label className="form-label" htmlFor="c-profile">I am a... *</label>
         <select
           id="c-profile"
           name="profile"
@@ -397,7 +417,7 @@ export default function ContactForm() {
       </div>
 
       <div className="form-group">
-        <label className="form-label" htmlFor="c-interest">Primary Interest</label>
+        <label className="form-label" htmlFor="c-interest">Primary Interest *</label>
         <select
           id="c-interest"
           name="interest"
@@ -426,50 +446,96 @@ export default function ContactForm() {
       </div>
 
       <div className="form-group">
-        <label className="form-label" htmlFor="c-message">Message / Specific Question</label>
+        <label className="form-label" htmlFor="c-message">Message / Specific Question *</label>
         <textarea
           id="c-message"
           name="message"
           className="form-textarea"
           required
-          minLength={10}
+          minLength={3}
           placeholder="Tell us a little about your goals, timeline, or specific situation. The more context you share, the more productive our first conversation will be."
           value={formValues.message}
           onChange={handleChange}
         />
       </div>
 
-      <label className="form-check">
-        <input
-          type="checkbox"
-          name="consent"
-          required
-          checked={Boolean(formValues.consent)}
-          onChange={handleChange}
-        />
-        <span>
-          I consent to Fair Deal Properties Ltd processing the details above in order to respond to
-          this enquiry, as described in the{' '}
-          <Link
-            href="/privacy-notice"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ textDecoration: 'underline' }}
-          >
-            Privacy Notice ↗
-          </Link>
-          . I understand my data will be stored in the Republic of Ireland and I consent to that transfer, which is explained in the same notice. I may withdraw this at any time through the{' '}
-          <Link
-            href="/data-rights"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ textDecoration: 'underline' }}
-          >
-            data rights portal ↗
-          </Link>
-          .
-        </span>
-      </label>
+      {/* FDP-IT-06 Part 4.1 verbatim privacy & cross-border processing disclosure */}
+      <div
+        style={{
+          background: 'var(--cream)',
+          border: '1px solid var(--border-light)',
+          borderRadius: 'var(--radius-md)',
+          padding: '1.15rem 1.25rem',
+          fontSize: '0.82rem',
+          lineHeight: 1.65,
+          color: 'var(--ink-soft)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.75rem',
+        }}
+      >
+        <div>
+          <strong style={{ color: 'var(--forest)', fontSize: '0.74rem', letterSpacing: '.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
+            Why We Ask For This
+          </strong>
+          We use these details to answer your enquiry and to take the steps you have asked us to take before any agreement is made. Our lawful basis is section 25 of the Nigeria Data Protection Act 2023. We are not asking for your consent to reply to you, and you do not need to give consent to use this form.
+        </div>
+
+        <div>
+          <strong style={{ color: 'var(--forest)', fontSize: '0.74rem', letterSpacing: '.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
+            Where Your Details Are Processed
+          </strong>
+          Our website runs on servers in the Republic of Ireland. Our email is hosted in the United States. Your enquiry is handled in both. Neither country holds an adequacy decision from the Nigeria Data Protection Commission. We transfer your details on the ground in section 43(1)(b) of the Nigeria Data Protection Act 2023, because doing so is necessary to take the steps you have asked us to take before any agreement.
+        </div>
+
+        <div>
+          <strong style={{ color: 'var(--forest)', fontSize: '0.74rem', letterSpacing: '.08em', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
+            How Long We Keep It
+          </strong>
+          If no agreement follows, we delete your enquiry within six months. We keep it longer only where we need it to defend a legal claim.
+        </div>
+
+        <label className="form-check" style={{ marginTop: '0.15rem', fontSize: '0.82rem' }}>
+          <input
+            type="checkbox"
+            name="consent"
+            checked={Boolean(formValues.consent)}
+            onChange={handleChange}
+          />
+          <span>
+            I have read where my details are processed and I am content to proceed. Leaving this unticked does not stop us answering you. You can also reach us on 0904 992 4198 or by post at the address below.
+          </span>
+        </label>
+
+        <div style={{ fontWeight: 700, color: 'var(--forest)', fontSize: '0.75rem', letterSpacing: '.05em' }}>
+          WE WILL NOT ADD YOU TO A MARKETING LIST FROM THIS FORM.
+        </div>
+
+        <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+          <span>
+            How we handle personal data:{' '}
+            <Link
+              href="/privacy-notice"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--forest)', textDecoration: 'underline', fontWeight: 600 }}
+            >
+              Privacy Notice ↗
+            </Link>
+          </span>
+          <span>
+            Your rights, and how to exercise them:{' '}
+            <Link
+              href="/data-rights"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--forest)', textDecoration: 'underline', fontWeight: 600 }}
+            >
+              Data Rights Portal ↗
+            </Link>
+          </span>
+        </div>
+      </div>
 
       {state === 'error' && (
         <div role="alert" style={{ marginTop: '1rem' }}>

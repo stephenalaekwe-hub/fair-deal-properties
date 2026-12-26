@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { sanitizePhone, isValidPhone, sanitizeName } from '@/lib/validation';
+import { sanitizePhone, isValidPhone, sanitizeName, isValidEmail } from '@/lib/validation';
 
 const RIGHTS = [
   { id: 'information', label: 'Be informed - know what we do with your data' },
@@ -119,13 +119,33 @@ export default function DataRightsForm() {
     setError('');
     setFieldErrors({});
 
-    if (!formValues.name.trim() || formValues.name.trim().length < 2) {
-      setError('Please provide a valid full name (at least 2 letters).');
+    const cleanName = formValues.name.trim();
+    const cleanEmail = formValues.email.trim();
+    const cleanPhone = sanitizePhone(formValues.phone);
+    const cleanDetails = formValues.details.trim();
+
+    if (!cleanName || cleanName.length < 2) {
+      setError('Please provide your full name (at least 2 letters).');
       setState('error');
       return;
     }
-    if (formValues.phone && !isValidPhone(formValues.phone.trim())) {
-      setError('Phone number must contain only numbers (7 to 16 digits, e.g. 08012345678 or +2348012345678).');
+    if (!isValidEmail(cleanEmail)) {
+      setError('Please provide a valid email address so we can respond to your request.');
+      setState('error');
+      return;
+    }
+    if (cleanPhone && !isValidPhone(cleanPhone)) {
+      setError('Phone number must contain 7 to 16 digits (e.g. 08012345678 or +2348012345678).');
+      setState('error');
+      return;
+    }
+    if (!cleanDetails || cleanDetails.length < 10) {
+      setError('Please describe your request in at least 10 characters so our officer can act promptly.');
+      setState('error');
+      return;
+    }
+    if (!formValues.identityDeclaration) {
+      setError('Please tick the confirmation box to confirm this request relates to your own personal data (or that you are authorised to act).');
       setState('error');
       return;
     }
@@ -135,12 +155,12 @@ export default function DataRightsForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formValues.name,
-          email: formValues.email,
-          phone: formValues.phone ? formValues.phone : undefined,
+          name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone || undefined,
           rightInvoked: formValues.rightInvoked,
           relationship: formValues.relationship,
-          details: formValues.details,
+          details: cleanDetails,
           identityDeclaration: formValues.identityDeclaration,
         }),
       });
@@ -288,7 +308,7 @@ export default function DataRightsForm() {
 
       <div className="form-grid">
         <div className="form-row">
-          <label htmlFor="d-name">Full name</label>
+          <label htmlFor="d-name">Full name *</label>
           <input 
             id="d-name" 
             name="name" 
@@ -301,7 +321,7 @@ export default function DataRightsForm() {
           />
         </div>
         <div className="form-row">
-          <label htmlFor="d-email">Email</label>
+          <label htmlFor="d-email">Email *</label>
           <input 
             id="d-email" 
             name="email" 
@@ -315,14 +335,13 @@ export default function DataRightsForm() {
       </div>
 
       <div className="form-row">
-        <label htmlFor="d-phone">Phone (optional - numbers only)</label>
+        <label htmlFor="d-phone">Phone (Optional)</label>
         <input 
           id="d-phone" 
           name="phone" 
           type="tel" 
           inputMode="tel"
-          pattern="^\+?[0-9]{7,16}$"
-          maxLength={16}
+          maxLength={20}
           placeholder="08012345678 or +2348012345678"
           autoComplete="tel" 
           value={formValues.phone}
@@ -331,7 +350,7 @@ export default function DataRightsForm() {
       </div>
 
       <div className="form-row">
-        <label htmlFor="d-right">Which right are you exercising?</label>
+        <label htmlFor="d-right">Which right are you exercising? *</label>
         <select 
           id="d-right" 
           name="rightInvoked" 
@@ -358,7 +377,7 @@ export default function DataRightsForm() {
 
       <div className="form-row">
         <label htmlFor="d-details">
-          Tell us what you need. The more specific you are, the faster we can act.
+          Tell us what you need. The more specific you are, the faster we can act. *
         </label>
         <textarea 
           id="d-details" 

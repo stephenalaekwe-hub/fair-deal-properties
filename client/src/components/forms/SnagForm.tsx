@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { isValidEmail, sanitizeName } from '@/lib/validation';
 
 const CATEGORIES = [
   { id: 'data-protection', label: 'Data protection or privacy' },
@@ -23,30 +24,60 @@ export default function SnagForm() {
   const [result, setResult] = useState<{ reference: string; responseDueAt: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [anonymous, setAnonymous] = useState(false);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState('sending');
     setError('');
+    setFieldErrors({});
     const fd = new FormData(e.currentTarget);
+
+    const rawName = String(fd.get('name') ?? '').trim();
+    const cleanName = anonymous || !rawName ? undefined : sanitizeName(rawName).trim();
+    const cleanEmail = String(fd.get('email') ?? '').trim();
+    const cleanSubject = String(fd.get('subject') ?? '').trim();
+    const cleanDetails = String(fd.get('details') ?? '').trim();
+
+    if (!anonymous && rawName && (!cleanName || cleanName.length < 2)) {
+      setError('Please enter a valid full name (at least 2 letters), or tick the anonymous option.');
+      setState('error');
+      return;
+    }
+    if (!isValidEmail(cleanEmail)) {
+      setError('Please provide a valid email address so we can respond to your notice.');
+      setState('error');
+      return;
+    }
+    if (!cleanSubject || cleanSubject.length < 3) {
+      setError('Please enter a subject (at least 3 characters).');
+      setState('error');
+      return;
+    }
+    if (!cleanDetails || cleanDetails.length < 10) {
+      setError('Please describe what happened in at least 10 characters.');
+      setState('error');
+      return;
+    }
 
     try {
       const res = await fetch('/api/snag', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: anonymous || !fd.get('name') ? undefined : String(fd.get('name')),
-          email: String(fd.get('email') ?? ''),
+          name: cleanName,
+          email: cleanEmail,
           category: String(fd.get('category') ?? 'other'),
-          subject: String(fd.get('subject') ?? ''),
-          details: String(fd.get('details') ?? ''),
+          subject: cleanSubject,
+          details: cleanDetails,
           anonymous,
         }),
       });
       const json = await res.json();
       if (!res.ok || !json.ok) {
         setError(json.error ?? 'Your notice could not be submitted. Please try again.');
+        setFieldErrors(json.fieldErrors ?? {});
         setState('error');
         return;
       }
@@ -153,35 +184,40 @@ export default function SnagForm() {
 
       {!anonymous && (
         <div className="form-row">
-          <label htmlFor="s-name">Full name</label>
+          <label htmlFor="s-name">Full name (Optional)</label>
           <input id="s-name" name="name" type="text" minLength={2} autoComplete="name" />
         </div>
       )}
 
       <div className="form-row">
-        <label htmlFor="s-email">Email</label>
+        <label htmlFor="s-email">Email *</label>
         <input id="s-email" name="email" type="email" required autoComplete="email" />
       </div>
 
       <div className="form-row">
-        <label htmlFor="s-cat">What does this concern?</label>
+        <label htmlFor="s-cat">What does this concern? *</label>
         <select id="s-cat" name="category" defaultValue="other" required>
           {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
         </select>
       </div>
 
       <div className="form-row">
-        <label htmlFor="s-subject">Subject</label>
+        <label htmlFor="s-subject">Subject *</label>
         <input id="s-subject" name="subject" type="text" required minLength={3} />
       </div>
 
       <div className="form-row">
-        <label htmlFor="s-details">Tell us what happened</label>
+        <label htmlFor="s-details">Tell us what happened *</label>
         <textarea id="s-details" name="details" rows={5} required minLength={10} />
       </div>
 
       {state === 'error' && (
-        <p className="form-error" role="alert" style={{ marginTop: '1rem' }}>{error}</p>
+        <div role="alert" style={{ marginTop: '1rem' }}>
+          <p className="form-error">{error}</p>
+          {Object.entries(fieldErrors).map(([k, v]) => (
+            <p key={k} className="form-error" style={{ fontSize: '.8rem' }}>{k}: {v.join('; ')}</p>
+          ))}
+        </div>
       )}
 
       <button className="btn btn-primary btn-lg" disabled={state === 'sending'}

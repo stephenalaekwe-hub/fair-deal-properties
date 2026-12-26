@@ -3,6 +3,7 @@ import { record, type Collection } from '@/lib/store';
 import { auditLog } from '@/lib/audit';
 import { RETENTION } from '@/lib/retention';
 import { composeInternalAlert, notify } from '@/lib/notify';
+import { isValidEmail, sanitizePhone, isValidPhone } from '@/lib/validation';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -23,8 +24,31 @@ export async function POST(
 
     const col = collection as Collection;
     const body = await req.json();
+    const payload = { ...(body.payload || body) };
 
-    const rec = await record(col, body.payload || body, {
+    const rawEmail = String(payload.email || body.email || '').trim().toLowerCase();
+    if (['contact', 'enquiry', 'alert', 'newsletter'].includes(col)) {
+      if (!rawEmail || !isValidEmail(rawEmail)) {
+        return NextResponse.json(
+          { ok: false, error: 'Please enter a valid email address.' },
+          { status: 400 }
+        );
+      }
+      payload.email = rawEmail;
+    }
+
+    if (payload.phone) {
+      const cleaned = sanitizePhone(String(payload.phone));
+      if (cleaned && !isValidPhone(cleaned)) {
+        return NextResponse.json(
+          { ok: false, error: 'Phone / WhatsApp must contain 7 to 16 digits.' },
+          { status: 400 }
+        );
+      }
+      payload.phone = cleaned || undefined;
+    }
+
+    const rec = await record(col, payload, {
       userAgent: req.headers.get('user-agent'),
     });
 

@@ -4,9 +4,9 @@ import { composeInternalAlert, notify } from '@/lib/notify';
 import { auditLog } from '@/lib/audit';
 import { RETENTION } from '@/lib/retention';
 import { inspectionPipeline } from '@/data/pipeline';
-import { getDbPool } from '@/lib/db';
+import { getDbPool, ensureSchemaColumns } from '@/lib/db';
 
-import { sanitizePhone, isValidPhone, sanitizeName } from '@/lib/validation';
+import { sanitizePhone, isValidPhone, sanitizeName, isValidEmail } from '@/lib/validation';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -27,6 +27,13 @@ export async function POST(req: Request) {
     if (!email && !phone) {
       return NextResponse.json(
         { ok: false, error: 'Email or phone number is required to book an inspection.' },
+        { status: 400 }
+      );
+    }
+
+    if (email && !isValidEmail(email)) {
+      return NextResponse.json(
+        { ok: false, error: 'Please provide a valid email address.' },
         { status: 400 }
       );
     }
@@ -76,6 +83,7 @@ export async function POST(req: Request) {
     try {
       const p = getDbPool();
       if (p) {
+        await ensureSchemaColumns(p);
         await p.query(
           `INSERT INTO inspections (reference, client_name, client_email, client_phone, property_title, property_location, stage, notes, report_url)
            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)

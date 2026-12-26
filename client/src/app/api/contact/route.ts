@@ -22,7 +22,7 @@ export async function POST(req: Request) {
     auditLog({
       event: 'contact.received',
       reference: rec.reference,
-      lawfulBasis: 'consent',
+      lawfulBasis: 'contract',
       retentionMonths: RETENTION['contact'].months,
       retentionBasis: RETENTION['contact'].basis,
     });
