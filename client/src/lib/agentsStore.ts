@@ -23,8 +23,8 @@ export interface AgentUser {
 export const INITIAL_TEST_AGENTS: AgentUser[] = [
   {
     id: 'admin-fallback-01',
-    name: 'FDP Principal Admin',
-    email: 'admin@fdealproperties.com',
+    name: 'Sir Stephen Alaekwe (Principal Admin)',
+    email: 'stephen@fdealproperties.com',
     role: 'SUPER_ADMIN',
     phone: '+2349049924198',
     active: true,
@@ -96,6 +96,16 @@ function loadAgentsFromDisk(): AgentUser[] {
 
   const agents: AgentUser[] = loadedAgents && loadedAgents.length > 0 ? [...loadedAgents] : [...INITIAL_TEST_AGENTS];
 
+  // Migrate legacy demo admin email to stephen@fdealproperties.com
+  for (const ag of agents) {
+    if (ag.id === 'admin-fallback-01' || ag.email.toLowerCase() === 'admin@fdealproperties.com') {
+      ag.email = 'stephen@fdealproperties.com';
+      if (!ag.name || ag.name === 'FDP Principal Admin') {
+        ag.name = 'Sir Stephen Alaekwe (Principal Admin)';
+      }
+    }
+  }
+
   // Guarantee that the 4 essential accounts are ALWAYS present
   for (const initial of INITIAL_TEST_AGENTS) {
     const exists = agents.some((a) => a.email.toLowerCase() === initial.email.toLowerCase() || a.id === initial.id);
@@ -147,6 +157,11 @@ export function getTestAgentByEmail(email: string): AgentUser | null {
     norm === 'ismail.kewa@gmail.com'
   ) {
     return agents.find((a) => a.id === 'agent-ismail-kewa' || a.email.toLowerCase() === 'ismail.kewa@fdealproperties.com') || null;
+  }
+
+  // Alias for Principal Admin (firstname.lastname@ alias per FDP-IT-06)
+  if (norm === 'stephen.alaekwe@fdealproperties.com') {
+    return agents.find((a) => a.id === 'admin-fallback-01' || a.email.toLowerCase() === 'stephen@fdealproperties.com') || null;
   }
 
   // Aliases for Aisha & Emeka

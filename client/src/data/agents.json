@@ -1,8 +1,8 @@
 [
   {
     "id": "admin-fallback-01",
-    "name": "FDP Principal Admin",
-    "email": "admin@fdealproperties.com",
+    "name": "Sir Stephen Alaekwe (Principal Admin)",
+    "email": "stephen@fdealproperties.com",
     "role": "SUPER_ADMIN",
     "phone": "+2349049924198",
     "active": true,

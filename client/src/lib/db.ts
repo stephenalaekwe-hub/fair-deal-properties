@@ -137,6 +137,13 @@ export async function ensureSchemaColumns(p: Pool): Promise<void> {
           applied_at timestamp with time zone
         );
       `).catch(() => {}),
+      p.query(`
+        UPDATE users
+        SET email = 'stephen@fdealproperties.com',
+            name = CASE WHEN name IN ('FDP Principal Admin', 'Admin', 'Super Admin') THEN 'Sir Stephen Alaekwe (Principal Admin)' ELSE name END
+        WHERE LOWER(email) IN ('admin@fdealproperties.com', 'admin@fairdealng.com')
+          AND NOT EXISTS (SELECT 1 FROM users WHERE LOWER(email) = 'stephen@fdealproperties.com');
+      `).catch(() => {}),
     ]);
     schemaInitialized = true;
   } catch {
@@ -2485,6 +2492,7 @@ export async function getUserByEmail(email: string): Promise<any | null> {
   const p = getDbPool();
   if (!p) return null;
 
+  await ensureSchemaColumns(p);
   const res = await p.query(
     `SELECT id, name, email, password_hash as "passwordHash", role, phone, active
      FROM users

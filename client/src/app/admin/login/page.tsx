@@ -109,7 +109,7 @@ export default function AdminLoginPage() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@fdealproperties.com"
+              placeholder="stephen@fdealproperties.com"
               required
               style={{
                 width: '100%',

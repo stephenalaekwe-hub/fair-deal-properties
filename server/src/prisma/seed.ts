@@ -11,11 +11,11 @@ async function main() {
   const agentPassword = await bcrypt.hash('Agent@123456', 10);
 
   const admin = await prisma.user.upsert({
-    where: { email: 'admin@fairdealng.com' },
+    where: { email: 'stephen@fdealproperties.com' },
     update: {},
     create: {
-      name: 'FDP Principal Admin',
-      email: 'admin@fairdealng.com',
+      name: 'Sir Stephen Alaekwe (Principal Admin)',
+      email: 'stephen@fdealproperties.com',
       passwordHash: adminPassword,
       role: 'SUPER_ADMIN',
       phone: '+2349049924198',
