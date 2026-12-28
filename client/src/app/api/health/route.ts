@@ -33,6 +33,6 @@ export async function GET() {
     store: hasDbUrl ? 'postgres' : (process.env.FDP_STORE ?? 'file'),
     dbConnected,
     mail: process.env.FDP_MAIL_PROVIDER ?? (hasSesCreds ? 'ses' : 'console'),
-    sesRegion: process.env.FDP_SES_REGION || process.env.AWS_REGION || 'eu-west-1',
+    sesRegion: process.env.FDP_SES_REGION || 'eu-west-1',
   });
 }

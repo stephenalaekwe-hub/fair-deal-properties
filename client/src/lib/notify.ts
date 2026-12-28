@@ -119,7 +119,7 @@ async function sendViaAwsSes(n: Notification): Promise<{ sent: boolean; messageI
   const accessKeyId = (process.env.FDP_SES_ACCESS_KEY_ID || process.env.AWS_ACCESS_KEY_ID || '').trim();
   const secretAccessKey = (process.env.FDP_SES_SECRET_ACCESS_KEY || process.env.AWS_SECRET_ACCESS_KEY || '').trim();
   const sessionToken = (process.env.FDP_SES_SESSION_TOKEN || process.env.AWS_SESSION_TOKEN || '').trim();
-  const region = (process.env.FDP_SES_REGION || process.env.AWS_REGION || 'eu-west-1').trim();
+  const region = (process.env.FDP_SES_REGION || 'eu-west-1').trim();
   const fromAddress = (
     process.env.FDP_MAIL_FROM || 'Fair Deal Properties <no-reply@notify.fdealproperties.com>'
   ).trim();
