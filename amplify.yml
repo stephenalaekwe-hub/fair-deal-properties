@@ -9,7 +9,7 @@ applications:
             - npm ci
         build:
           commands:
-            - env | grep -e DATABASE_URL -e FDP_STORE -e JWT_SECRET -e NEXT_PUBLIC_ >> .env.production
+            - env | grep -E '^(DATABASE_URL|FDP_|JWT_SECRET|CRON_SECRET|NEXT_PUBLIC_)=' >> .env.production || true
             - npm run build
       artifacts:
         baseDirectory: .next
