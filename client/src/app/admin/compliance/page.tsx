@@ -12,6 +12,28 @@ export default function AdminCompliancePage() {
   const [outcome, setOutcome] = useState('');
   const [statusChoice, setStatusChoice] = useState<'pending' | 'in_progress' | 'closed'>('pending');
   const [saving, setSaving] = useState(false);
+  const [sweeping, setSweeping] = useState(false);
+  const [sweepNotice, setSweepNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  const handleRetentionSweep = async () => {
+    setSweeping(true);
+    setSweepNotice(null);
+    const res = await fetchApi('/internal/retention-sweep', { method: 'POST' });
+    setSweeping(false);
+    if (res.ok && res.data) {
+      const count = res.data.erased ?? 0;
+      setSweepNotice({
+        type: 'success',
+        text: `GAID Art. 21(2) retention sweep completed: ${count} expired ${count === 1 ? 'record' : 'records'} securely erased.`,
+      });
+      await loadData();
+    } else {
+      setSweepNotice({
+        type: 'error',
+        text: res.error || 'Could not execute retention sweep.',
+      });
+    }
+  };
 
   const loadData = async () => {
     setLoading(true);
@@ -57,16 +79,54 @@ export default function AdminCompliancePage() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
         <div>
           <h1 style={{ fontSize: '24px', fontWeight: 700, color: 'var(--forest)' }}>
-            Data Rights & Statutory NDPA Register
+            Data Rights &amp; Statutory NDPA Register
           </h1>
           <p style={{ color: '#64748b', fontSize: '14px', marginTop: '4px' }}>
             Statutory Data Subject Requests (DSR) under the Nigeria Data Protection Act 2023 (NDPA s.24) and GAID 2025.
           </p>
         </div>
+        {(user?.role === 'SUPER_ADMIN' || user?.role === 'ADMIN') && (
+          <button
+            type="button"
+            disabled={sweeping}
+            onClick={handleRetentionSweep}
+            style={{
+              padding: '9px 16px',
+              background: '#f8fafc',
+              color: 'var(--forest)',
+              border: '1px solid #cbd5e1',
+              borderRadius: '6px',
+              fontSize: '12.5px',
+              fontWeight: 700,
+              cursor: sweeping ? 'not-allowed' : 'pointer',
+              opacity: sweeping ? 0.7 : 1,
+            }}
+          >
+            {sweeping ? 'Running 6-Month Sweep…' : '🧹 Run 6-Month Retention Sweep'}
+          </button>
+        )}
       </div>
+
+      {sweepNotice && (
+        <div
+          style={{
+            marginBottom: '16px',
+            padding: '12px 16px',
+            borderRadius: '8px',
+            fontSize: '13px',
+            fontWeight: 600,
+            background: sweepNotice.type === 'success' ? '#ecfdf5' : '#fef2f2',
+            color: sweepNotice.type === 'success' ? '#065f46' : '#991b1b',
+            border: `1px solid ${sweepNotice.type === 'success' ? '#a7f3d0' : '#fecaca'}`,
+          }}
+        >
+          {sweepNotice.type === 'success' ? '✓ ' : '⚠️ '}
+          {sweepNotice.text}
+        </div>
+      )}
 
       {loading ? (
         <div style={{ padding: '20px', color: '#64748b' }}>Loading compliance register...</div>
@@ -77,6 +137,7 @@ export default function AdminCompliancePage() {
               <thead>
                 <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#475569' }}>
                   <th style={{ padding: '12px 16px' }}>Reference</th>
+                  <th style={{ padding: '12px 16px' }}>Received</th>
                   <th style={{ padding: '12px 16px' }}>Request Type</th>
                   <th style={{ padding: '12px 16px' }}>Applicant</th>
                   <th style={{ padding: '12px 16px' }}>Statutory Due Date</th>
@@ -89,7 +150,8 @@ export default function AdminCompliancePage() {
                   requests.map((sub) => {
                     const clientName = sub.clientName || sub.payload?.fullName || sub.payload?.name || 'Data Subject';
                     const clientEmail = sub.clientEmail || sub.payload?.email || 'No email';
-                    const rightInvoked = sub.payload?.right || 'Access Request (NDPA s.34)';
+                    const rightInvoked = sub.payload?.rightInvoked || sub.payload?.right || 'Access Request (NDPA s.34)';
+                    const receivedAt = sub.receivedAt || sub.createdAt ? new Date(sub.receivedAt || sub.createdAt) : null;
                     const isClosed = Boolean(sub.closedAt || sub.status === 'closed');
                     const dueAt = sub.dueAt ? new Date(sub.dueAt) : null;
                     const isOverdue = dueAt && !isClosed && dueAt.getTime() < Date.now();
@@ -98,6 +160,17 @@ export default function AdminCompliancePage() {
                       <tr key={sub.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
                         <td style={{ padding: '14px 16px', fontWeight: 700, color: 'var(--forest)' }}>
                           {sub.reference}
+                        </td>
+                        <td style={{ padding: '14px 16px', fontSize: '12px', color: '#475569', whiteSpace: 'nowrap' }}>
+                          {receivedAt
+                            ? receivedAt.toLocaleString('en-GB', {
+                                day: '2-digit',
+                                month: 'short',
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })
+                            : '—'}
                         </td>
                         <td style={{ padding: '14px 16px' }}>
                           <span style={{ background: '#fee2e2', color: '#991b1b', padding: '3px 8px', borderRadius: '4px', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>
@@ -155,7 +228,7 @@ export default function AdminCompliancePage() {
                   })
                 ) : (
                   <tr>
-                    <td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: '#94a3b8' }}>
+                    <td colSpan={7} style={{ padding: '40px', textAlign: 'center', color: '#94a3b8' }}>
                       No statutory Data Subject Requests on record.
                     </td>
                   </tr>

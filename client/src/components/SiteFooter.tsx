@@ -158,7 +158,7 @@ export default function SiteFooter() {
 
         <div className="footer-bottom">
           <div className="footer-copy">
-            © {new Date().getFullYear()} Fair Deal Properties. All rights reserved. Abuja, Nigeria.
+            © {new Date().getFullYear()} Fair Deal Properties Ltd · RC 9760992. All rights reserved. Abuja, Nigeria.
           </div>
           <div className="footer-legal">
             {LEGAL_LINKS.map((l) => (

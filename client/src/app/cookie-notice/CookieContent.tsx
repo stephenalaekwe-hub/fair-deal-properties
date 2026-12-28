@@ -20,9 +20,9 @@ export default function CookieContent() {
         <Link href="/data-rights" className="">Your Data Rights</Link>
         <Link href="/terms" className="">Terms of Service</Link>
       </div><div className="lg-meta">
-        <div className="lg-meta-i"><span className="lg-meta-l">Version</span><span className="lg-meta-v">2.0</span></div>
-        <div className="lg-meta-i"><span className="lg-meta-l">Effective</span><span className="lg-meta-v">03 October 2026</span></div>
-        <div className="lg-meta-i"><span className="lg-meta-l">Last reviewed</span><span className="lg-meta-v">03 October 2026</span></div>
+        <div className="lg-meta-i"><span className="lg-meta-l">Version</span><span className="lg-meta-v">2.1</span></div>
+        <div className="lg-meta-i"><span className="lg-meta-l">Effective</span><span className="lg-meta-v">20 December 2026</span></div>
+        <div className="lg-meta-i"><span className="lg-meta-l">Controller</span><span className="lg-meta-v">Fair Deal Properties Ltd · RC 9760992</span></div>
         <div className="lg-meta-i"><span className="lg-meta-l">Framework</span><span className="lg-meta-v">NDPA 2023 · GAID 2025</span></div>
       </div>
 
@@ -59,11 +59,28 @@ export default function CookieContent() {
         </div>
       </div></div>
 
-      <div className="art"><div className="art-n">Article 4</div><h3>Third-party cookies</h3>
-      <p>We operate no third-party advertising or tracking network on this site.</p>
-      <p>This site loads typefaces from a third-party font service. That request may expose your internet protocol address to the provider. If you refuse optional cookies, fonts still load, because the request is part of rendering the page rather than a cookie. If you wish to prevent it entirely, your browser or an extension can block third-party font loading; the site remains fully readable in system typefaces.</p>
+      <div className="art"><div className="art-n">Article 3B</div><h3>Published cookie &amp; browser storage inventory</h3>
+      <p>The table below lists every cookie and local browser storage key operated by Fair Deal Properties Ltd on this website. No third-party advertising, analytics, or social tracking cookies are loaded.</p>
+      <div className="fdp-table-scroll" style={{border:'1px solid var(--border-light)',borderRadius:'var(--radius-md)',margin:'1.2rem 0'}}>
+        <div>
+        <div style={{background:'var(--forest)',padding:'.85rem 1.3rem',display:'grid',gridTemplateColumns:'1.2fr .9fr 1.9fr .9fr',gap:'1rem'}}>
+          <div style={{fontSize:'9.5px',letterSpacing:'.14em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'700'}}>Name / Key</div>
+          <div style={{fontSize:'9.5px',letterSpacing:'.14em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'700'}}>Storage</div>
+          <div style={{fontSize:'9.5px',letterSpacing:'.14em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'700'}}>Purpose</div>
+          <div style={{fontSize:'9.5px',letterSpacing:'.14em',textTransform:'uppercase',color:'var(--gold)',fontWeight:'700'}}>Category</div>
+        </div>
+        <div style={{display:'grid',gridTemplateColumns:'1.2fr .9fr 1.9fr .9fr',padding:'.9rem 1.3rem',borderBottom:'1px solid var(--border-light)',background:'var(--white)'}}><div style={{fontSize:'.82rem',fontWeight:'700',color:'var(--forest)'}}>fdp_consent_v3</div><div style={{fontSize:'.82rem',color:'var(--ink)'}}>localStorage</div><div style={{fontSize:'.82rem',color:'var(--ink-soft)',lineHeight:'1.6'}}>Records your cookie choices, version, and timestamp under NDPA 2023 s.26</div><div style={{fontSize:'.82rem',color:'var(--success)',fontWeight:'600'}}>Strictly necessary</div></div>
+        <div style={{display:'grid',gridTemplateColumns:'1.2fr .9fr 1.9fr .9fr',padding:'.9rem 1.3rem',borderBottom:'1px solid var(--border-light)',background:'var(--cream)'}}><div style={{fontSize:'.82rem',fontWeight:'700',color:'var(--forest)'}}>fdp_token</div><div style={{fontSize:'.82rem',color:'var(--ink)'}}>HttpOnly Cookie</div><div style={{fontSize:'.82rem',color:'var(--ink-soft)',lineHeight:'1.6'}}>Authenticated session token set only for authorised staff logging into internal portals (7 days)</div><div style={{fontSize:'.82rem',color:'var(--success)',fontWeight:'600'}}>Strictly necessary</div></div>
+        <div style={{display:'grid',gridTemplateColumns:'1.2fr .9fr 1.9fr .9fr',padding:'.9rem 1.3rem',borderBottom:'1px solid var(--border-light)',background:'var(--white)'}}><div style={{fontSize:'.82rem',fontWeight:'700',color:'var(--forest)'}}>fdp_currency</div><div style={{fontSize:'.82rem',color:'var(--ink)'}}>localStorage</div><div style={{fontSize:'.82rem',color:'var(--ink-soft)',lineHeight:'1.6'}}>Remembers your chosen display currency (NGN, USD, GBP, EUR, CAD) when you toggle prices</div><div style={{fontSize:'.82rem',color:'var(--ink)',fontWeight:'600'}}>Functional</div></div>
+        <div style={{display:'grid',gridTemplateColumns:'1.2fr .9fr 1.9fr .9fr',padding:'.9rem 1.3rem',background:'var(--cream)'}}><div style={{fontSize:'.82rem',fontWeight:'700',color:'var(--forest)'}}>fdp_*_draft</div><div style={{fontSize:'.82rem',color:'var(--ink)'}}>sessionStorage</div><div style={{fontSize:'.82rem',color:'var(--ink-soft)',lineHeight:'1.6'}}>Preserves in-progress form entries during your current browser tab session only; cleared on submit or tab close</div><div style={{fontSize:'.82rem',color:'var(--success)',fontWeight:'600'}}>Strictly necessary</div></div>
+        </div>
+      </div></div>
+
+      <div className="art"><div className="art-n">Article 4</div><h3>Third-party cookies and external assets</h3>
+      <p>We operate no third-party advertising, analytics, or tracking network on this site. Before you interact with our cookie banner, no request is made to any third-party tracking domain.</p>
+      <p>Typefaces used on this site are bundled and self-hosted directly from this origin at build time, so loading pages does not disclose your IP address to a third-party font host.</p>
       <p>Where we engage any third-party processor in future, we will conduct due diligence on its data protection standards, bind it by a written data processing agreement, and update this notice before deployment.</p>
-      <p>Links from this site to third-party websites are outside our control. Those sites operate their own cookie practices and we accept no responsibility for them.</p></div>
+      <p>Links from this site to third-party websites (including our official social media pages) are outside our control. Those sites operate their own cookie practices and we accept no responsibility for them.</p></div>
 
       <div className="art"><div className="art-n">Article 5</div><h3>Your controls</h3>
       <ul><li><strong>Preference centre</strong> - the primary control. Set each category independently. Reachable from the banner, from the privacy control at the lower left of every page, and from the buttons at the top of this notice.</li><li><strong>Withdraw entirely</strong> - clears the consent record from your device and restores the banner, so you may choose afresh.</li><li><strong>View your record</strong> - shows what you chose, when, by what method and against which notice version.</li><li><strong>Browser settings</strong> - most browsers allow you to refuse or delete cookies. Disabling all cookies, including strictly necessary ones, will impair this and most other websites.</li><li><strong>Contact us</strong> - our Data Protection Officer at dpo@fdealproperties.com will action any request about cookie data.</li></ul></div>

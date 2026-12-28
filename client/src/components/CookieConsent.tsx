@@ -25,15 +25,15 @@ const CATEGORIES: Category[] = [
     id: 'functional',
     title: 'Functional and preference',
     description:
-      'Remembers choices you make - saved properties, the page you were last on, your inspection '
-      + 'session reference. Retention up to 12 months. Declining these means the site will not '
-      + 'remember your choices between visits.',
+      'Remembers choices you make - saved properties, display currency, and session preferences. '
+      + 'Retention up to 6 months. Declining these means the site will not remember your choices '
+      + 'between visits.',
   },
   {
     id: 'analytics',
     title: 'Analytics and performance',
     description:
-      'Anonymised information on how the site is used, so we can improve it. Retention up to 24 '
+      'Anonymised information on how the site is used, so we can improve it. Retention up to 6 '
       + 'months. We do not use this to identify you and we do not sell or share it for any third '
       + "party's own purposes.",
   },
@@ -69,7 +69,7 @@ export default function CookieConsent() {
     <div id="ckOverlay" className="show" role="dialog" aria-modal="true" aria-labelledby="ckTitle">
       <div className="ck-panel">
         <div className="ck-head">
-          <div className="ck-eyebrow">Your Privacy Choices</div>
+          <div className="ck-eyebrow">Fair Deal Properties Ltd · RC 9760992 · Your Privacy Choices</div>
           <div className="ck-title" id="ckTitle">We ask before we set any cookie</div>
         </div>
 

@@ -214,8 +214,15 @@ export async function runErasureSweep(): Promise<{ erased: number; references: s
             ip_hash    = NULL,
             user_agent = NULL,
             erased_at  = now()
-      WHERE erase_after <= now()
-        AND erased_at IS NULL
+      WHERE erased_at IS NULL
+        AND (
+          erase_after <= now()
+          OR (
+            collection IN ('contact', 'enquiry')
+            AND received_at <= now() - interval '6 months'
+            AND COALESCE(status, '') <> 'legal_hold'
+          )
+        )
       RETURNING reference`,
   );
   // eslint-disable-next-line no-console
