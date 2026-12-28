@@ -9,7 +9,7 @@ applications:
             - npm ci
         build:
           commands:
-            - env | grep -E '^(DATABASE_URL|FDP_|JWT_SECRET|CRON_SECRET|NEXT_PUBLIC_)=' >> .env.production || true
+            - node -e "const fs=require('fs');const ks=Object.keys(process.env).filter(k=>/^(DATABASE_URL|FDP_|JWT_SECRET|CRON_SECRET|NEXT_PUBLIC_)/.test(k));fs.writeFileSync('.env.production',ks.map(k=>k+'='+JSON.stringify(process.env[k])).join('\n')+'\n');console.log('Exported env keys:',ks.join(','));"
             - npm run build
       artifacts:
         baseDirectory: .next
