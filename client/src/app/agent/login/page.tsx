@@ -118,7 +118,7 @@ export default function AgentLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              placeholder="agent@fdealproperties.com"
+              placeholder="Enter your email"
               style={{
                 width: '100%',
                 padding: '10px 14px',
@@ -143,7 +143,7 @@ export default function AgentLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              placeholder="••••••••"
+              placeholder="Enter your password"
               style={{
                 width: '100%',
                 padding: '10px 14px',
