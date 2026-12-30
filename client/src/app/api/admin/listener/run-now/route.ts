@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server';
 import { runErasureSweep } from '@/lib/drivers/postgres';
 import { runLivePortalScan } from '@/lib/scrapedStore';
+import { requireAdminOrError } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function POST() {
+export async function POST(req: Request) {
+  const auth = await requireAdminOrError(req);
+  if (auth.error) return auth.error;
+
   try {
     let sweepResult = { erased: 0, references: [] as string[] };
     try {

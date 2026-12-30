@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 import { createLiveListing, getLiveListings } from '@/lib/db';
+import { requireAdminOrError } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(req: Request) {
+  const auth = await requireAdminOrError(req);
+  if (auth.error) return auth.error;
+
   try {
     const result = await getLiveListings({ pageSize: 200 });
     return NextResponse.json(
@@ -20,6 +24,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const auth = await requireAdminOrError(req);
+  if (auth.error) return auth.error;
+
   try {
     const body = await req.json();
     const {

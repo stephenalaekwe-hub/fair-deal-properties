@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { updateLiveListing, deleteLiveListing } from '@/lib/db';
+import { requireAdminOrError } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -8,6 +9,9 @@ async function handleUpdateListing(
   req: Request,
   params: Promise<{ id: string }>
 ) {
+  const auth = await requireAdminOrError(req);
+  if (auth.error) return auth.error;
+
   try {
     const { id } = await params;
     const body = await req.json();
@@ -63,9 +67,12 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAdminOrError(req);
+  if (auth.error) return auth.error;
+
   try {
     const { id } = await params;
     await deleteLiveListing(decodeURIComponent(id));

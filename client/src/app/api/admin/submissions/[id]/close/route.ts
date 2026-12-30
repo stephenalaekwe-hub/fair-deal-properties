@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { closeLiveSubmission } from '@/lib/db';
-import { verifyToken } from '@/lib/auth';
+import { requireStaffOrError } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -9,16 +9,15 @@ async function handleCloseOrOutcome(
   req: Request,
   params: Promise<{ id: string }>
 ) {
+  const auth = await requireStaffOrError(req);
+  if (auth.error) return auth.error;
+
   try {
     const { id } = await params;
     const body = await req.json();
     const { outcome, closedBy, status = 'closed' } = body;
 
-    const authHeader = req.headers.get('authorization');
-    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
-    const user = token ? verifyToken(token) : null;
-
-    const officer = closedBy || user?.name || 'Administrator';
+    const officer = closedBy || auth.user.name || 'Administrator';
     const updated = await closeLiveSubmission(id, outcome || '', officer, status);
 
     return NextResponse.json({

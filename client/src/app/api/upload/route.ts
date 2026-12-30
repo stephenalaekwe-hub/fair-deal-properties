@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 import { saveUploadedMedia } from '@/lib/db';
+import { requireStaffOrError } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
+  const auth = await requireStaffOrError(req);
+  if (auth.error) return auth.error;
+
   try {
     const formData = await req.formData();
     const file = formData.get('file') as File | null;

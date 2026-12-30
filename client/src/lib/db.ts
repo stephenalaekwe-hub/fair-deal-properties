@@ -3,6 +3,7 @@
 // ══════════════════════════════════════════════════════════════════════════════
 
 import { createHash } from 'crypto';
+import bcrypt from 'bcryptjs';
 import { Pool, type PoolConfig } from 'pg';
 import { listings as defaultListings, type Listing, type ListingSource, type PropertyType, type City, type ListingSort } from '@/data/listings';
 import { financingRoutes as defaultFinancingRoutes, type FinancingRoute } from '@/data/financing';
@@ -145,6 +146,48 @@ export async function ensureSchemaColumns(p: Pool): Promise<void> {
           AND NOT EXISTS (SELECT 1 FROM users WHERE LOWER(email) = 'stephen@fdealproperties.com');
       `).catch(() => {}),
     ]);
+
+    // Optional env-driven bootstrap or emergency password reset for Principal Admin
+    // (Credentials live strictly in AWS Amplify env vars, never in source code)
+    const bootstrapPwd = (process.env.FDP_ADMIN_INITIAL_PASSWORD || '').trim();
+    const resetPwd = (process.env.FDP_ADMIN_RESET_PASSWORD || '').trim();
+    if (resetPwd.length >= 8) {
+      const hash = await bcrypt.hash(resetPwd, 10);
+      const updated = await p
+        .query(
+          `UPDATE users
+           SET password_hash = $1, active = true
+           WHERE LOWER(email) = 'stephen@fdealproperties.com'`,
+          [hash]
+        )
+        .catch(() => ({ rowCount: 0 }));
+      if (!updated.rowCount) {
+        await p
+          .query(
+            `INSERT INTO users (name, email, password_hash, role, phone, active)
+             VALUES ($1, $2, $3, 'SUPER_ADMIN', $4, true)
+             ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, active = true`,
+            ['Sir Stephen Alaekwe (Principal Admin)', 'stephen@fdealproperties.com', hash, '+2349049924198']
+          )
+          .catch(() => {});
+      }
+    } else if (bootstrapPwd.length >= 8) {
+      const existing = await p
+        .query(`SELECT id FROM users WHERE LOWER(email) = 'stephen@fdealproperties.com' LIMIT 1`)
+        .catch(() => ({ rows: [] }));
+      if (existing.rows.length === 0) {
+        const hash = await bcrypt.hash(bootstrapPwd, 10);
+        await p
+          .query(
+            `INSERT INTO users (name, email, password_hash, role, phone, active)
+             VALUES ($1, $2, $3, 'SUPER_ADMIN', $4, true)
+             ON CONFLICT (email) DO NOTHING`,
+            ['Sir Stephen Alaekwe (Principal Admin)', 'stephen@fdealproperties.com', hash, '+2349049924198']
+          )
+          .catch(() => {});
+      }
+    }
+
     schemaInitialized = true;
   } catch {
     // Non-fatal if read-only replica
@@ -2553,17 +2596,65 @@ export async function getLiveUsers(): Promise<any[]> {
       _count: countForUser(row),
     }));
 
-    const dbEmails = new Set(dbUsers.map((u: any) => u.email.toLowerCase()));
-    const additionalTestAgents = testAgents
-      .filter((a) => !dbEmails.has(a.email.toLowerCase()))
-      .map((a) => ({
-        ...a,
-        _count: countForUser(a),
-      }));
-
-    return [...dbUsers, ...additionalTestAgents];
+    // Production PostgreSQL is the sole source of truth — never inject demo agents
+    return dbUsers;
   } catch (err) {
     console.error('[fdp:db] getLiveUsers error:', err);
-    return testAgents;
+    return [];
   }
+}
+
+export async function deleteLiveUser(
+  idOrEmail: string
+): Promise<{ deleted: boolean; error?: string; user?: { id: string; email: string; name: string } }> {
+  const p = getDbPool();
+  if (!p) {
+    return { deleted: false, error: 'Database unavailable' };
+  }
+
+  await ensureSchemaColumns(p);
+  const foundRes = await p.query(
+    `SELECT id, name, email, role FROM users WHERE id::text = $1 OR LOWER(email) = LOWER($1) LIMIT 1`,
+    [idOrEmail]
+  );
+
+  if (foundRes.rows.length === 0) {
+    return { deleted: false, error: 'Account not found.' };
+  }
+
+  const target = foundRes.rows[0];
+  if (target.role === 'SUPER_ADMIN') {
+    const countRes = await p.query(`SELECT COUNT(*)::int AS cnt FROM users WHERE role = 'SUPER_ADMIN'`);
+    if ((countRes.rows[0]?.cnt ?? 0) <= 1) {
+      return { deleted: false, error: 'Cannot delete the Principal Admin account.' };
+    }
+  }
+
+  const targetId = String(target.id);
+  const targetEmail = String(target.email);
+
+  // Unassign any active references cleanly before deletion
+  await Promise.all([
+    p.query(
+      `UPDATE inspections
+       SET assigned_agent = NULL, assigned_agent_id = NULL, agent_id = NULL
+       WHERE assigned_agent_id = $1 OR agent_id = $1`,
+      [targetId]
+    ).catch(() => {}),
+    p.query(
+      `UPDATE listings
+       SET assigned_agent = NULL, assigned_agent_id = NULL
+       WHERE assigned_agent_id = $1`,
+      [targetId]
+    ).catch(() => {}),
+    p.query(
+      `UPDATE submissions
+       SET assigned_agent = NULL, assigned_agent_id = NULL
+       WHERE assigned_agent_id = $1`,
+      [targetId]
+    ).catch(() => {}),
+  ]);
+
+  await p.query(`DELETE FROM users WHERE id = $1`, [target.id]);
+  return { deleted: true, user: { id: targetId, email: targetEmail, name: target.name } };
 }

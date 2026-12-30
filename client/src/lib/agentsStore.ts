@@ -1,5 +1,6 @@
 // ══════════════════════════════════════════════════════════════════════════════
-// FAIR DEAL PROPERTIES LTD - PERSISTENT TEST USER AGENTS & ROSTER STORE
+// FAIR DEAL PROPERTIES LTD - LOCAL FALLBACK STAFF STORE (NON-DB DEV ONLY)
+// In production (DATABASE_URL set), PostgreSQL `users` is the sole source of truth.
 // ══════════════════════════════════════════════════════════════════════════════
 
 import fs from 'node:fs';
@@ -22,43 +23,13 @@ export interface AgentUser {
 
 export const INITIAL_TEST_AGENTS: AgentUser[] = [
   {
-    id: 'admin-fallback-01',
+    id: 'admin-principal-01',
     name: 'Sir Stephen Alaekwe (Principal Admin)',
     email: 'stephen@fdealproperties.com',
     role: 'SUPER_ADMIN',
     phone: '+2349049924198',
     active: true,
     createdAt: '2026-01-10T08:00:00Z',
-    _count: { assignedInspections: 0, assignedListings: 0 },
-  },
-  {
-    id: 'agent-fallback-01',
-    name: 'Emeka Okonkwo (Senior Surveyor)',
-    email: 'emeka.agent@fdealproperties.com',
-    role: 'AGENT',
-    phone: '+2348031234567',
-    active: true,
-    createdAt: '2026-01-15T09:30:00Z',
-    _count: { assignedInspections: 0, assignedListings: 0 },
-  },
-  {
-    id: 'agent-fallback-02',
-    name: 'Aisha Bello (Field Surveyor)',
-    email: 'aisha.agent@fdealproperties.com',
-    role: 'AGENT',
-    phone: '+2348098765432',
-    active: true,
-    createdAt: '2026-01-16T10:00:00Z',
-    _count: { assignedInspections: 0, assignedListings: 0 },
-  },
-  {
-    id: 'agent-ismail-kewa',
-    name: 'Ismail Kewa (Field Agent & Surveyor)',
-    email: 'ismail.kewa@fdealproperties.com',
-    role: 'AGENT',
-    phone: '+2348092872837',
-    active: true,
-    createdAt: '2026-01-20T11:00:00Z',
     _count: { assignedInspections: 0, assignedListings: 0 },
   },
 ];
@@ -94,9 +65,9 @@ function loadAgentsFromDisk(): AgentUser[] {
     }
   }
 
-  const agents: AgentUser[] = loadedAgents && loadedAgents.length > 0 ? [...loadedAgents] : [...INITIAL_TEST_AGENTS];
+  const agents: AgentUser[] =
+    loadedAgents && loadedAgents.length > 0 ? [...loadedAgents] : [...INITIAL_TEST_AGENTS];
 
-  // Migrate legacy demo admin email to stephen@fdealproperties.com
   for (const ag of agents) {
     if (ag.id === 'admin-fallback-01' || ag.email.toLowerCase() === 'admin@fdealproperties.com') {
       ag.email = 'stephen@fdealproperties.com';
@@ -106,12 +77,9 @@ function loadAgentsFromDisk(): AgentUser[] {
     }
   }
 
-  // Guarantee that the 4 essential accounts are ALWAYS present
-  for (const initial of INITIAL_TEST_AGENTS) {
-    const exists = agents.some((a) => a.email.toLowerCase() === initial.email.toLowerCase() || a.id === initial.id);
-    if (!exists) {
-      agents.push({ ...initial });
-    }
+  const hasAdmin = agents.some((a) => a.email.toLowerCase() === 'stephen@fdealproperties.com');
+  if (!hasAdmin) {
+    agents.unshift({ ...INITIAL_TEST_AGENTS[0] });
   }
 
   inMemoryCache = agents;
@@ -146,33 +114,7 @@ export function getTestAgents(): AgentUser[] {
 export function getTestAgentByEmail(email: string): AgentUser | null {
   const norm = email.toLowerCase().trim();
   const agents = getTestAgents();
-  const direct = agents.find((a) => a.email.toLowerCase() === norm);
-  if (direct) return direct;
-
-  // Friendly alias matching for Ismail Kewa
-  if (
-    norm === 'i.kewa@alustudent.com' ||
-    norm === 'ismail@fdealproperties.com' ||
-    norm === 'ismailkewa@gmail.com' ||
-    norm === 'ismail.kewa@gmail.com'
-  ) {
-    return agents.find((a) => a.id === 'agent-ismail-kewa' || a.email.toLowerCase() === 'ismail.kewa@fdealproperties.com') || null;
-  }
-
-  // Alias for Principal Admin (firstname.lastname@ alias per FDP-IT-06)
-  if (norm === 'stephen.alaekwe@fdealproperties.com') {
-    return agents.find((a) => a.id === 'admin-fallback-01' || a.email.toLowerCase() === 'stephen@fdealproperties.com') || null;
-  }
-
-  // Aliases for Aisha & Emeka
-  if (norm === 'aisha@fdealproperties.com') {
-    return agents.find((a) => a.email.toLowerCase() === 'aisha.agent@fdealproperties.com') || null;
-  }
-  if (norm === 'emeka@fdealproperties.com') {
-    return agents.find((a) => a.email.toLowerCase() === 'emeka.agent@fdealproperties.com') || null;
-  }
-
-  return null;
+  return agents.find((a) => a.email.toLowerCase() === norm) || null;
 }
 
 export function updateTestAgentStatus(idOrEmail: string, active: boolean): AgentUser | null {
@@ -197,6 +139,15 @@ export function updateTestAgentPassword(idOrEmail: string, newPassword: string):
     return { ...agent };
   }
   return null;
+}
+
+export function deleteTestAgent(idOrEmail: string): boolean {
+  const norm = idOrEmail.toLowerCase().trim();
+  const agents = getTestAgents();
+  const next = agents.filter((a) => a.id.toLowerCase() !== norm && a.email.toLowerCase() !== norm);
+  if (next.length === agents.length) return false;
+  saveAgentsToDisk(next);
+  return true;
 }
 
 export function addTestAgent(newAgent: Partial<AgentUser>): AgentUser {

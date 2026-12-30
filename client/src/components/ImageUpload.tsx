@@ -174,9 +174,17 @@ export default function ImageUpload({
     const fd = new FormData();
     fd.append('file', uploadFile);
 
+    const token = typeof window !== 'undefined' ? localStorage.getItem('fdp_token') : null;
+    const headers: Record<string, string> = {};
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
     const res = await fetch(`${API_BASE_URL}/upload`, {
       method: 'POST',
+      headers,
       body: fd,
+      credentials: 'include',
     });
 
     const rawText = await res.text();

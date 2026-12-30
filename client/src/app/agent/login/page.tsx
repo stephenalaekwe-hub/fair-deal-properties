@@ -31,7 +31,11 @@ export default function AgentLoginPage() {
           localStorage.setItem('fdp_token', res.data.token);
         }
         await refreshUser();
-        router.push('/agent');
+        if (res.data.user?.role === 'AGENT') {
+          router.push('/agent');
+        } else {
+          router.push('/admin');
+        }
       } else {
         setError(res.error || 'Failed to authenticate. Please check your credentials.');
       }
@@ -114,7 +118,7 @@ export default function AgentLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              placeholder="e.g. emeka.agent@fdealproperties.com"
+              placeholder="agent@fdealproperties.com"
               style={{
                 width: '100%',
                 padding: '10px 14px',

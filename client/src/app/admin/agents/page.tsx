@@ -55,10 +55,28 @@ export default function AdminAgentsPage() {
   };
 
   const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [resetAgent, setResetAgent] = useState<any | null>(null);
   const [newPassword, setNewPassword] = useState('');
   const [resettingPwd, setResettingPwd] = useState(false);
   const [resetMsg, setResetMsg] = useState('');
+
+  const handleDeleteAgent = async (agent: any) => {
+    const confirmed = window.confirm(
+      `Permanently delete ${agent.name} (${agent.email})?\n\nThey will immediately lose access to the portal and any assigned records will be unassigned.`
+    );
+    if (!confirmed) return;
+
+    setDeletingId(agent.id);
+    const res = await fetchApi(`/admin/agents/${encodeURIComponent(agent.id)}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok) {
+      alert(res.error || 'Failed to delete agent account.');
+    }
+    await loadAgents();
+    setDeletingId(null);
+  };
 
   const handleToggleStatus = async (agent: any) => {
     setTogglingId(agent.id);
@@ -256,23 +274,44 @@ export default function AdminAgentsPage() {
                         >
                           🔑 Reset Password
                         </button>
-                        <button
-                          onClick={() => handleToggleStatus(ag)}
-                          disabled={togglingId === ag.id}
-                          style={{
-                            padding: '6px 12px',
-                            background: ag.active ? '#fee2e2' : '#dcfce7',
-                            color: ag.active ? '#991b1b' : '#15803d',
-                            border: 'none',
-                            borderRadius: '4px',
-                            fontSize: '12px',
-                            fontWeight: 600,
-                            cursor: togglingId === ag.id ? 'not-allowed' : 'pointer',
-                            opacity: togglingId === ag.id ? 0.7 : 1,
-                          }}
-                        >
-                          {togglingId === ag.id ? 'Updating...' : (ag.active ? 'Deactivate' : 'Activate')}
-                        </button>
+                        {ag.role !== 'SUPER_ADMIN' && (
+                          <>
+                            <button
+                              onClick={() => handleToggleStatus(ag)}
+                              disabled={togglingId === ag.id}
+                              style={{
+                                padding: '6px 12px',
+                                background: ag.active ? '#fee2e2' : '#dcfce7',
+                                color: ag.active ? '#991b1b' : '#15803d',
+                                border: 'none',
+                                borderRadius: '4px',
+                                fontSize: '12px',
+                                fontWeight: 600,
+                                cursor: togglingId === ag.id ? 'not-allowed' : 'pointer',
+                                opacity: togglingId === ag.id ? 0.7 : 1,
+                              }}
+                            >
+                              {togglingId === ag.id ? 'Updating...' : (ag.active ? 'Deactivate' : 'Activate')}
+                            </button>
+                            <button
+                              onClick={() => handleDeleteAgent(ag)}
+                              disabled={deletingId === ag.id}
+                              style={{
+                                padding: '6px 10px',
+                                background: '#ffffff',
+                                color: '#b91c1c',
+                                border: '1px solid #fecaca',
+                                borderRadius: '4px',
+                                fontSize: '12px',
+                                fontWeight: 600,
+                                cursor: deletingId === ag.id ? 'not-allowed' : 'pointer',
+                                opacity: deletingId === ag.id ? 0.7 : 1,
+                              }}
+                            >
+                              {deletingId === ag.id ? 'Deleting...' : 'Delete'}
+                            </button>
+                          </>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -390,6 +429,7 @@ export default function AdminAgentsPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
+                  minLength={8}
                   placeholder="Minimum 8 characters"
                   style={{ width: '100%', padding: '9px 12px', border: '1px solid #cbd5e1', borderRadius: '6px' }}
                 />
@@ -481,8 +521,8 @@ export default function AdminAgentsPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   required
-                  minLength={6}
-                  placeholder="Enter new password (min 6 chars)"
+                  minLength={8}
+                  placeholder="Enter new password (min 8 chars)"
                   style={{ width: '100%', padding: '10px 12px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '13px' }}
                 />
               </div>

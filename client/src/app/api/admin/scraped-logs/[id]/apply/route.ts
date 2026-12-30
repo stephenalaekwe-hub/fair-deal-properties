@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { applyScrapedLog } from '@/lib/scrapedStore';
+import { requireAdminOrError } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -8,6 +9,9 @@ export async function POST(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAdminOrError(req);
+  if (auth.error) return auth.error;
+
   try {
     const { id } = await params;
     const applied = await applyScrapedLog(id);

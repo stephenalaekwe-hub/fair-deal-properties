@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getDbPool } from '@/lib/db';
+import { requireStaffOrError } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -8,6 +9,9 @@ async function handleAssign(
   req: Request,
   params: Promise<{ id: string }>
 ) {
+  const auth = await requireStaffOrError(req);
+  if (auth.error) return auth.error;
+
   try {
     const { id } = await params;
     const body = await req.json();
